@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T02 封面·巨号数字</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 封面·巨号数字（来源：14 封面）
+   适用：有强数字锚点的选题（分值 / 天数 / 人数 / 金额）
+   纪律：巨号只给一个数；kicker 细字与巨号形成 300 vs 900 的权重反差；
+        下半部是两栏：左＝目录＋日期刻度（流式，不写死 top），右＝视觉母题。
+   长度上限：ttl 112px 时 ≤ 9 字（112×9=1008 < 1074），超了会折行。 */
+.kick{margin-top:88px}
+.big{margin-top:-56px;margin-bottom:-86px}
+.ttl{font-size:112px;font-weight:900;font-variation-settings:'wght' 900;
+  line-height:1.45;margin-top:16px;margin-bottom:-17px;letter-spacing:-2px;white-space:nowrap}
+.lead{font-size:30px;color:var(--t2);margin-top:34px;letter-spacing:1px}
+.lead b{color:var(--accent);font-weight:800}
+
+/* 下半部：两栏流式布局。
+   不要再用 position:absolute + 手写 top —— 目录块的实际高度会随内容变，
+   写死 top 就会和下面的日期块重叠（本模板上一版就重叠了 50px）。 */
+.lower{position:absolute;left:84px;right:84px;top:872px;bottom:156px;
+  display:flex;gap:44px;z-index:5}
+.lower .col{width:560px;flex:none;display:flex;flex-direction:column}
+.lower .dlab{margin-top:auto}          /* 目录在上、日期刻度贴下，中间自然撑开 */
+.lower .toc .it{padding:20px 0}
+.lower .dates{gap:14px;margin-top:14px}
+
+/* 右下视觉母题：刻度/信号纹样。
+   14-01 这个位置是一张插图；模板没图，用矢量纹样填住，
+   有真图时把它换成 .art{background:url(...)} 即可，位置尺寸一致。 */
+.motif{flex:1;position:relative;z-index:1;min-width:0;
+  -webkit-mask-image:linear-gradient(to bottom,black 70%,transparent 100%);
+  mask-image:linear-gradient(to bottom,black 70%,transparent 100%)}
+.motif svg{display:block;width:100%;height:100%}
+</style></head>
+<body class="page cover">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="chip z" style="position:relative;z-index:5">类 目 · 六 到 八 字</div>
+
+<!-- 倒计时环：只在有明确截止日时用；比例环 0-100% 对应剩余进度 -->
+<div class="cd"><i><span class="n">30</span><span class="u">天</span></i></div>
+
+<div class="kick" style="position:relative;z-index:5">
+  <span>主题词</span>
+  <div class="wv" id="wv"></div>
+</div>
+<!-- 巨号：只放数字本体，单位用 <small> -->
+<div class="big" style="position:relative;z-index:5">50<small>分</small></div>
+<!-- 反差断言：写"别丢在哪"，不写"很重要" -->
+<div class="ttl" style="position:relative;z-index:5">别丢在什么上面</div>
+
+<div class="lead" style="position:relative;z-index:5">一句补充：<b>橙色只标最该被记住的那半句</b></div>
+
+<div class="lower">
+  <div class="col">
+    <div class="toc">
+      <div class="lab">本 篇 三 个 部 分</div>
+      <div class="it"><span class="no">01</span><span class="tt">第一部分标题</span></div>
+      <div class="it"><span class="no">02</span><span class="tt">第二部分标题</span></div>
+      <div class="it"><span class="no">03</span><span class="tt">第三部分标题</span></div>
+    </div>
+
+    <div class="dlab">副 标 · 一 年 两 次 之 类 的 机 制</div>
+    <div class="dates">
+      <div><b>12.12</b><span>节点一</span></div>
+      <div><b>1.6</b><span>节点二</span></div>
+      <div><b>3.20</b><span>节点三</span></div>
+      <div><b>4.14</b><span>节点四</span></div>
+    </div>
+  </div>
+
+  <div class="motif"><svg viewBox="0 0 520 700" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <rect x="213" y="10" width="93" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="207" y="39" width="105" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="195" y="68" width="129" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="176" y="97" width="167" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="152" y="126" width="216" height="15" rx="5" fill="#E5673C"/>
+    <rect x="124" y="155" width="272" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="95" y="184" width="330" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="69" y="213" width="382" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="49" y="242" width="422" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="37" y="271" width="445" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="36" y="300" width="448" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="44" y="329" width="431" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="62" y="358" width="396" height="15" rx="5" fill="#E5673C"/>
+    <rect x="86" y="387" width="347" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="114" y="416" width="291" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="143" y="445" width="233" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="169" y="474" width="181" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="190" y="503" width="140" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="204" y="532" width="111" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="212" y="561" width="95" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="215" y="590" width="90" height="15" rx="5" fill="#E5673C"/>
+    <rect x="215" y="619" width="90" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="213" y="648" width="93" height="15" rx="5" fill="#C9BFAE"/>
+    <rect x="207" y="677" width="106" height="15" rx="5" fill="#C9BFAE"/>
+  </svg></div>
+</div>
+
+<div class="fine" style="position:absolute;left:84px;right:84px;bottom:118px;z-index:5">
+  依据：写清文件名、发布机构、发布日期 · 以最新通知为准
+</div>
+<div class="foot"><div class="fs">系列名</div><div class="pg">01 / 07</div></div>
+
+<script>
+/* 波形：固定数组，渲染结果可复现；中间数根切橙色代表"出问题的地方" */
+(function(){var h=[30,48,22,56,40,62,28,46,58,34,24,52,44,18,10,8,10,36,60,42,26,54,38,20,48,30,56,24,40,50,32,22,46];
+var w=document.getElementById('wv');h.forEach(function(v,i){var e=document.createElement('i');
+e.style.height=v+'px';if(i>=13&&i<=16)e.className='o';w.appendChild(e);});})();
+</script>
+</body></html>

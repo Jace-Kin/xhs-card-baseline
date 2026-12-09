@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T09 内页·信息图表（图表+表格+流程带）</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·信息图表（v2.0 设计档，来源：14 V3 P2/P3/P6）
+   主视觉占 35-50% 且承担真实信息；正文无框 hairline；全页唯一橙块。 */
+.h1{font-size:76px;font-weight:900;letter-spacing:-1px;margin-top:28px;line-height:1.42}
+.h2{margin-top:10px}
+.viz{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px;min-height:0}
+.viz .cap{font-family:var(--num);font-size:24px;color:var(--accent);letter-spacing:3px;align-self:end}
+.barwrap{width:100%;align-self:center}
+.barwrap .viz-bar .vb .lb{width:200px}
+.tblwrap{width:100%;align-self:center}
+.flowwrap{width:100%;align-self:center}
+.viz-flow{display:flex;width:100%}
+.viz-flow .step{flex:0 0 25%;width:25%;max-width:25%;padding:18px 0;border-top:4px solid var(--rule);text-align:center;box-sizing:border-box}
+
+.viz-flow .step .no{font-family:var(--num);font-size:24px;color:var(--t5)}
+.viz-flow .step .t{font-size:24px;font-weight:800;color:var(--ink);line-height:1.4;margin-top:6px}
+.viz-flow .step.hot{border-top-color:var(--accent)}
+.viz-flow .step.hot .no,.viz-flow .step.hot .t{color:var(--accent)}
+.viz .hl{margin-top:0}
+.src{margin-top:8px}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">北京高考 · 高三家长</div>
+  <div class="h1">信息图表页</div>
+  <div class="h2">一句话说明这张图把什么信息画成了图</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <div class="viz">
+    <!-- ① 主视觉：条形/面积编码。fill 宽度 = 数值；橙色段是"读者能拿的那部分"。
+         例：笔试 100 / 听说 50，宽度 2:1，橙色 fill 对应听说。 -->
+    <div class="cap">数 据 构 成 · 宽 度 = 分 值</div>
+    <div class="barwrap">
+      <div class="viz-bar">
+        <div class="vb"><div class="lb">第一项</div><div class="track"><div class="fill" style="width:67%"><span class="v">100</span></div></div><div class="note">口径说明</div></div>
+        <div class="vb"><div class="lb">第二项</div><div class="track"><div class="fill hot" style="width:33%"><span class="v">50</span></div></div><div class="note">这是重点</div></div>
+      </div>
+    </div>
+
+    <!-- ② 信息表：表头墨蓝底线、行 hairline、数字 Georgia 右对齐；表内信息不得与正文重复 -->
+    <div class="cap">三 个 节 点 · 按 真 实 日 期</div>
+    <div class="tblwrap">
+      <table class="viz-table">
+        <thead><tr><th>节点</th><th>说明</th><th style="text-align:right">日期</th></tr></thead>
+        <tbody>
+          <tr><td>第一次</td><td>一句可执行的说明</td><td class="num">12.12</td></tr>
+          <tr class="hot"><td>查分</td><td>橙色行＝重点</td><td class="num">1.6</td></tr>
+          <tr><td>第二次</td><td>未满分可再考</td><td class="num">3.20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ③ 流程带：横向步骤，焦点站加 .hot；顶部箭头由 CSS ::after 生成 -->
+    <div class="cap">考 场 流 程 · 焦 点 站 橙 色</div>
+    <div class="flowwrap">
+      <div class="viz-flow">
+        <div class="step"><div class="no">01</div><div class="t">第一站</div></div>
+        <div class="step hot"><div class="no">02</div><div class="t">焦点站</div></div>
+        <div class="step"><div class="no">03</div><div class="t">第三站</div></div>
+        <div class="step"><div class="no">04</div><div class="t">离场</div></div>
+      </div>
+    </div>
+
+    <!-- ④ 全页唯一橙重点块：放结论，不放复述 -->
+    <div class="hl" style="border-left-color:var(--accent)">
+      <div class="m">图上读出来的结论：<b>这张图要家长做的那件事</b>。</div>
+    </div>
+  </div>
+  <div class="src">来源：机构 + 文件名 + 发布日期；以最新通知为准。</div>
+</div>
+
+<div class="foot"><div class="fs">12月清单</div><div class="pg">00 / 00</div></div>
+</body></html>

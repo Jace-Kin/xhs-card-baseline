@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T07 内页·清单对照</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·清单对照（来源：13-04 物品清单）
+   适用：分 3 类的东西要一次交代清（带什么 / 什么时间到 / 什么不能带）
+   纪律：每节一个橙色眉标 + 编号；节内用键值行，左键固定 150-230px；
+        必须有一行 .hot 标出"例外/最容易翻车"的那一条 */
+.sect{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.sect+.sect{border-top:2px solid var(--ink);margin-top:6px;padding-top:6px}
+.cols2{display:flex;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.cols2 .ec{flex:1;padding:14px 0 12px}
+.cols2 .ec+.ec{border-left:1px solid var(--rule);padding-left:26px}
+.cols2 .eh{font-size:26px;font-weight:900;color:var(--ink)}
+.cols2 .eh em{font-style:normal;color:var(--accent)}
+.cols2 .es{font-size:24px;color:var(--t6);margin-top:2px}
+.cols2 ul{list-style:none;margin-top:12px}
+.cols2 li{font-size:24px;color:var(--t2);line-height:1.7}
+.cols2 li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);margin-right:10px;vertical-align:4px}
+.cols2 li .p{font-size:20px;color:var(--t6)}
+.rows .row .k{width:190px}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">眉 标</div>
+  <div class="h1">要带什么，<em>几点到</em></div>
+  <div class="h2">注明本节所有信息摘自哪几份文件，日期写全</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <div class="sect">
+    <div class="sec"><span class="n">01</span>第 一 类 · 证 件</div>
+    <div class="rows">
+      <div class="row"><div class="k">证件名称</div><div class="v">说明适用范围，<b>把“哪些类别要、哪些不要”分开写</b>。</div></div>
+      <div class="row"><div class="k">第二项<span class="sub" style="display:block">补充说明</span></div><div class="v">兼报、多类别考生要额外注意的地方。</div></div>
+      <div class="row hot"><div class="k">例外</div><div class="v">这一行只放“和上面不一样”的情况，<b>并给出替代做法</b>。</div></div>
+      <div class="row"><div class="k">备份与存储</div><div class="v">打印两份，一份放书包、一份家长随身；手机里存一份电子版，万一丢了能就地补打。</div></div>
+    </div>
+  </div>
+
+  <div class="sect">
+    <div class="sec"><span class="n">02</span>第 二 类 · 入 场 时 间</div>
+    <div class="cols2">
+      <div class="ec">
+        <div class="eh">开考 <em>15 分钟</em>后不得进入</div>
+        <div class="es">适用于哪些类别</div>
+        <ul>
+          <li>类别一</li>
+          <li>类别二 <span class="sub">细分方向</span></li>
+          <li>类别三</li>
+          <li>类别四 <span class="sub">补充说明</span></li>
+        </ul>
+      </div>
+      <div class="ec">
+        <div class="eh"><em>开考后</em>不得入场</div>
+        <div class="es">适用于哪些类别</div>
+        <ul>
+          <li>类别四</li>
+          <li>类别五 <span class="sub">细分方向</span></li>
+          <li>类别六</li>
+          <li>类别七 <span class="sub">补充说明</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="margin-top:10px">原文表述差异写在这里：同样是“提前 60 分钟”，进入的是考点还是考试区域并不一样。</div>
+  </div>
+
+  <div class="sect">
+    <div class="sec"><span class="n">03</span>第 三 类 · 随 身 物 品</div>
+    <div class="rows">
+      <div class="row"><div class="k">禁止携带</div><div class="v">照抄原文列举项，<b>把容易漏的（耳机、手环、眼镜）单独点出</b>。</div></div>
+      <div class="row"><div class="k">可以携带</div><div class="v">写清“能带进考场”还是“能带到考点”，这两个不是一回事。</div></div>
+      <div class="row"><div class="k">存放规则</div><div class="v">禁带物品在哪里存、怎么取回，<b>各考点写法不一样</b>，要按孩子那一类的须知来对。</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="foot"><div class="fs">系列名</div><div class="pg">04 / 07</div></div>
+</body></html>

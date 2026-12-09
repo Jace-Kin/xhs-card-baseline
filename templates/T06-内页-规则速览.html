@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T06 内页·规则速览</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·规则速览（来源：14-02 规则卡）
+   适用：5-8 条官方规则，需要"标题—值—说明"三段对齐
+   纪律：标题用大字，值用衬线橙色，中间点线引导（模拟目录）；
+        必须有一条 .dr.key 做成反面提醒；上方允许放一张表盘/关系图 */
+.h1{font-family:var(--num);font-size:104px;font-weight:700;letter-spacing:-1px;
+  margin-top:36px;white-space:nowrap}
+.dotted{flex:1;grid-template-rows:repeat(3,1fr);margin-top:30px;min-height:0}
+.dotted .dr.key{background:var(--tint-accent);border-left:10px solid var(--accent);
+  padding:14px 26px;margin:12px 0;border-bottom:none;display:block}
+.dotted .dr.key .t{font-size:30px;font-weight:900;color:var(--accent)}
+.dotted .dr.key .m{font-size:24px;color:var(--t2);line-height:var(--lh-body);margin-top:8px}
+.dotted .dr.key .m b{color:var(--accent)}
+.gauge{width:90%;margin:0 auto}
+.gauge svg{display:block;width:100%;height:auto}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">眉 标</div>
+  <!-- 公式型标题：只有能真正写成等式时才用（如 总分 = 部分 + 部分） -->
+  <div class="h1">150<span class="op">=</span>100<span class="op">+</span><em>50</em></div>
+  <div class="h2">一句话解释这个等式对家长的意味</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <!-- 关系图：一段弧表示总体，按比例切两段，橙色段是"这篇要讲的部分" -->
+  <div class="gauge">
+    <svg viewBox="0 0 1074 420" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 207.0 410.0 A 330.0 330.0 0 0 1 702.0 124.2" fill="none" stroke="#1E3A5F" stroke-width="58"/>
+      <path d="M 702.0 124.2 A 330.0 330.0 0 0 1 867.0 410.0" fill="none" stroke="#E5673C" stroke-width="58"/>
+      <line x1="694" y1="138" x2="712" y2="108" stroke="#FBF7F1" stroke-width="6"/>
+      <text x="537" y="330" font-family="Georgia,serif" font-size="124" font-weight="700" fill="#1E3A5F" text-anchor="middle">150</text>
+      <text x="537" y="378" font-family="NotoSC,sans-serif" font-size="28" fill="#6B7B8D" text-anchor="middle" letter-spacing="4">总数说明</text>
+      <text x="190" y="226" font-family="NotoSC,sans-serif" font-size="34" font-weight="800" fill="#1E3A5F" text-anchor="end">大部 100 分</text>
+      <text x="190" y="266" font-family="NotoSC,sans-serif" font-size="28" fill="#6B7B8D" text-anchor="end">补充说明</text>
+      <path d="M200 240 L252 268" stroke="#9AA6B4" stroke-width="1.6" fill="none"/>
+      <text x="884" y="226" font-family="NotoSC,sans-serif" font-size="34" font-weight="800" fill="#E5673C">本部分 50 分</text>
+      <text x="884" y="266" font-family="NotoSC,sans-serif" font-size="28" fill="#6B7B8D">一句机制</text>
+      <path d="M874 240 L822 268" stroke="#9AA6B4" stroke-width="1.6" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="dotted">
+    <div class="dr"><div class="hd"><span class="no">01</span><span class="ttl">规则名</span><span class="dots"></span><span class="val">12.12 / 3.20</span></div><div class="dsc">一句解释，<b>把关键条件说明白</b>。</div></div>
+    <div class="dr"><div class="hd"><span class="no">04</span><span class="ttl">时长</span><span class="dots"></span><span class="val">约 35 分钟</span></div><div class="dsc">数字要能给到“提前多久到”这种可执行精度。</div></div>
+    <div class="dr"><div class="hd"><span class="no">02</span><span class="ttl">怎么算</span><span class="dots"></span><span class="val">取最高</span></div><div class="dsc">写清规则，避免家长自己推错。</div></div>
+    <div class="dr"><div class="hd"><span class="no">05</span><span class="ttl">查询</span><span class="dots"></span><span class="val">1.6 / 4.14</span></div><div class="dsc">把日期写全，<b>带年份</b>。</div></div>
+    <div class="dr"><div class="hd"><span class="no">03</span><span class="ttl">满分规则</span><span class="dots"></span><span class="val">看首次</span></div><div class="dsc">一级分支：<b>达成就结束</b>；未达成还有别的路径。</div></div>
+  </div>
+
+  <!-- 反面提醒：整页唯一橙色块，用来打断"扫读" -->
+  <div class="dr key">
+    <div class="t">这条最容易理解错</div>
+    <div class="m">把误读和正解并排写出来，<b>只标关键词为橙色</b>。</div>
+  </div>
+
+  <div class="note">注：例外情形写在这里（其他语种、特殊场次、政策过渡），避免正文承担例外。</div>
+</div>
+
+<div class="foot"><div class="fs">系列名</div><div class="pg">02 / 07</div></div>
+</body></html>

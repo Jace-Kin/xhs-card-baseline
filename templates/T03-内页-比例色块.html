@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T03 内页·比例色块</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·比例色块（来源：14-03 五题型）
+   适用：需要在一眼之内看出"各部分占多大比重"的结构
+   纪律：色块宽度 = 真实比例（flex 数值必须可换算回原始数据）；
+        只允许两色（墨蓝=普通，朱砂=重点/易失分）；
+        色块内文字 3 层：序号 / 数值 / 名称，百分比单独贴底 */
+.grp{display:flex;margin-bottom:14px}
+.grp div{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:2px;
+  border-bottom:3px solid var(--ink);padding-bottom:6px;margin-right:6px}
+.grp div:last-child{margin-right:0}
+.grp div.hot{color:var(--accent);border-bottom-color:var(--accent)}
+.spec{display:flex;height:340px;border-radius:var(--r-card);overflow:hidden}
+.seg{position:relative;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;padding:16px 4px;min-width:0}
+.seg+.seg{border-left:5px solid var(--paper)}
+.seg.a{background:var(--ink)}
+.seg.hot{background:var(--accent)}
+.seg .ord{position:absolute;top:16px;left:0;right:0;text-align:center;
+  font-family:var(--num);font-size:26px;color:rgba(255,255,255,.62)}
+.seg .ico{height:72px;display:flex;align-items:center;justify-content:center}
+.seg .v{font-family:var(--num);font-size:60px;font-weight:700;color:#fff;
+  line-height:1.1;white-space:nowrap}
+.seg .v small{font-family:var(--sans);font-size:28px;margin-left:2px}
+.seg .n{font-size:24px;font-weight:700;color:#fff;white-space:nowrap}
+.seg .pct{position:absolute;bottom:16px;left:0;right:0;text-align:center;
+  font-family:var(--num);font-size:32px;font-weight:700;color:rgba(255,255,255,.78)}
+.qty{display:flex;margin-top:12px}
+.qty div{font-size:24px;color:var(--t5);text-align:center;white-space:nowrap}
+.qty div+div{border-left:1px solid var(--rule)}
+.flow{display:flex;align-items:center;gap:8px;margin-top:14px}
+.flow .s{background:var(--tint-warm);border-radius:var(--r-mark);padding:6px 10px;
+  font-size:24px;color:var(--ink);font-weight:700;white-space:nowrap}
+.flow .ar{color:var(--accent);font-weight:900;font-size:26px}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">眉 标</div>
+  <div class="h1">结论句写这里<em>转折用橙色</em></div>
+  <div class="h2">补充口径：说明数据来源和适用范围，一行够用</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <!-- 分组条：flex 数值 = 色块 flex 数值，必须对齐 -->
+  <div class="grp">
+    <div style="flex:21">第一组</div>
+    <div class="hot" style="flex:15">第二组</div>
+    <div style="flex:14">第三组</div>
+  </div>
+
+  <!-- 色块：每个 flex 值必须能换算回真实占比。
+       data-sum 写分母（这里是总分 50），机检会断言 flex 合计 = 50、标注百分比 = flex/50 -->
+  <div class="spec" data-sum="50">
+    <div class="seg a" style="flex:21">
+      <span class="ord">1</span>
+      <span class="ico"><svg width="70" height="40" viewBox="0 0 46 30"><g fill="#EDE5D8"><circle cx="8" cy="15" r="4.5"/><circle cx="23" cy="15" r="4.5" opacity=".55"/></g><circle cx="38" cy="15" r="4.5" fill="none" stroke="#EDE5D8" stroke-width="2.4"/></svg></span>
+      <span class="v">21<small>分</small></span><span class="n">部分名</span>
+      <span class="pct">42%</span>
+    </div>
+    <div class="seg hot" style="flex:6">
+      <span class="ord">2</span>
+      <span class="ico"><svg width="46" height="46" viewBox="0 0 30 30"><g fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="3" width="11" height="10" rx="2"/><rect x="17" y="3" width="11" height="10" rx="2"/><rect x="2" y="17" width="11" height="10" rx="2"/><rect x="17" y="17" width="11" height="10" rx="2"/></g></svg></span>
+      <span class="v">6<small>分</small></span><span class="n">部分名</span>
+      <span class="pct">12%</span>
+    </div>
+    <div class="seg hot" style="flex:9">
+      <span class="ord">3</span>
+      <span class="ico"><svg width="64" height="40" viewBox="0 0 46 30"><g fill="#fff"><rect x="2" y="12" width="4" height="7" rx="2"/><rect x="9" y="6" width="4" height="19" rx="2"/><rect x="16" y="1" width="4" height="29" rx="2"/><rect x="23" y="8" width="4" height="15" rx="2"/><rect x="30" y="3" width="4" height="25" rx="2"/><rect x="37" y="11" width="4" height="9" rx="2"/></g></svg></span>
+      <span class="v">9<small>分</small></span><span class="n">部分名</span>
+      <span class="pct">18%</span>
+    </div>
+    <div class="seg a" style="flex:8">
+      <span class="ord">4</span>
+      <span class="ico"><svg width="58" height="38" viewBox="0 0 46 30"><g fill="#EDE5D8"><rect x="3" y="10" width="4" height="11" rx="2"/><rect x="11" y="3" width="4" height="25" rx="2"/><rect x="19" y="14" width="4" height="7" rx="2"/><rect x="27" y="6" width="4" height="19" rx="2"/></g></svg></span>
+      <span class="v">8<small>分</small></span><span class="n">部分名</span>
+      <span class="pct">16%</span>
+    </div>
+    <div class="seg a" style="flex:6">
+      <span class="ord">5</span>
+      <span class="ico"><svg width="50" height="38" viewBox="0 0 40 30"><path d="M5 3h28a5 5 0 015 5v10a5 5 0 01-5 5H15l-7 6v-6H5a5 5 0 01-5-5V8a5 5 0 015-5z" fill="none" stroke="#EDE5D8" stroke-width="2.4"/><circle cx="12" cy="13" r="2.3" fill="#EDE5D8"/><circle cx="19" cy="13" r="2.3" fill="#EDE5D8"/></svg></span>
+      <span class="v">6<small>分</small></span><span class="n">部分名</span>
+      <span class="pct">12%</span>
+    </div>
+  </div>
+
+  <!-- 题量/口径行：与色块 flex 保持一致，供人核对换算 -->
+  <div class="qty">
+    <div style="flex:21">14 题 × 1.5 分</div>
+    <div style="flex:6">4 空 × 1.5</div>
+    <div style="flex:9">1 题</div>
+    <div style="flex:8">1 题</div>
+    <div style="flex:6">3 题 × 2</div>
+  </div>
+
+  <!-- 一句结论：必须是可执行的判断，不是形容词 -->
+  <div class="hl"><span class="k">最该练的 15 分</span><span class="m">补一句为什么，说明失分机制</span></div>
+
+  <div class="src">来源：<b>机构 + 文件名 + 发布日期</b>；换算口径写在此处，避免读者误读比例。</div>
+
+  <!-- 三张做法卡：最后一列用 .hot 标出"最容易做错的那一个" -->
+  <div class="cols">
+    <div class="card hot">
+      <div class="hd"><span class="no">2</span><span class="nm">做法一</span></div>
+      <div class="tg-d">一句动作指令，<b>动词开头</b>，不超过 30 字。</div>
+      <span class="tag off">官方提醒</span>
+      <div class="tg-d">原文要求，<b>用引号直引</b>并标出处。</div>
+      <span class="tag kb">常见失分</span>
+      <div class="tg-d">最容易出错的细节。</div>
+    </div>
+    <div class="card">
+      <div class="hd"><span class="no">3</span><span class="nm">做法二</span></div>
+      <div class="tg-d">一句动作指令，<b>动词开头</b>。</div>
+      <div class="flow"><span class="s">步骤一</span><span class="ar">→</span><span class="s">步骤二</span></div>
+      <div class="mt-a" style="padding-top:14px">
+        <svg width="100%" height="78" viewBox="0 0 294 78"><line x1="0" y1="39" x2="294" y2="39" stroke="#F2C2AE" stroke-width="1" stroke-dasharray="4 4"/><g fill="#E5673C"><rect x="4" y="28" width="6" height="22" rx="3"/><rect x="16" y="20" width="6" height="38" rx="3"/><rect x="52" y="12" width="6" height="54" rx="3"/><rect x="64" y="24" width="6" height="30" rx="3"/><rect x="88" y="6" width="6" height="66" rx="3"/><rect x="100" y="22" width="6" height="34" rx="3"/><rect x="136" y="14" width="6" height="50" rx="3"/><rect x="148" y="27" width="6" height="24" rx="3"/><rect x="172" y="8" width="6" height="62" rx="3"/><rect x="220" y="18" width="6" height="42" rx="3"/><rect x="256" y="10" width="6" height="58" rx="3"/></g></svg>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hd"><span class="no">4</span><span class="nm">做法三</span></div>
+      <div class="tg-d">一句动作指令，<b>动词开头</b>。</div>
+      <div class="mt-a" style="padding-top:14px">
+        <svg width="100%" height="96" viewBox="0 0 294 96">
+          <text x="0" y="26" font-family="NotoSC,sans-serif" font-size="25" fill="#9AA6B4">太快</text>
+          <g fill="#D9CEBC"><rect x="0" y="48" width="5" height="16" rx="2.5"/><rect x="9" y="40" width="5" height="32" rx="2.5"/><rect x="18" y="50" width="5" height="12" rx="2.5"/><rect x="30" y="38" width="5" height="36" rx="2.5"/><rect x="39" y="47" width="5" height="18" rx="2.5"/><rect x="48" y="42" width="5" height="28" rx="2.5"/></g>
+          <line x1="120" y1="8" x2="120" y2="88" stroke="#DED5C6" stroke-width="1.5"/>
+          <text x="138" y="26" font-family="NotoSC,sans-serif" font-size="25" font-weight="700" fill="#E5673C">稳</text>
+          <g fill="#1E3A5F"><rect x="138" y="44" width="5" height="24" rx="2.5"/><rect x="150" y="43" width="5" height="26" rx="2.5"/><rect x="162" y="44" width="5" height="24" rx="2.5"/><rect x="178" y="43" width="5" height="26" rx="2.5"/><rect x="190" y="44" width="5" height="24" rx="2.5"/><rect x="206" y="43" width="5" height="26" rx="2.5"/><rect x="218" y="44" width="5" height="24" rx="2.5"/><rect x="234" y="43" width="5" height="26" rx="2.5"/><rect x="246" y="44" width="5" height="24" rx="2.5"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="foot"><div class="fs">系列名</div><div class="pg">03 / 07</div></div>
+</body></html>

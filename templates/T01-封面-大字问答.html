@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T01 封面·大字问答</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 封面·大字问答（来源：12、13 封面）
+   适用：痛点型 / 立场型选题，靠断句节奏和留白打人
+   纪律：全页文字 ≤ 40 字；标题三行内；页码一律 01 / NN */
+body.cover .q-wrap{margin-top:250px}
+body.cover .q1{font-size:108px;line-height:1.42}
+body.cover .q2{font-size:186px;line-height:1.46;font-variation-settings:'wght' 900}
+body.cover .promise{margin-top:100px;font-size:28px;color:var(--t6)}
+</style></head>
+<body class="page cover">
+
+<!-- 纸感层：固定三段，放在最前 -->
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<!-- 眉标：6-9 字，字间空格，说明这是哪一类内容 -->
+<div class="badge">眉 标 · 四 到 六 字</div>
+
+<div class="q-wrap">
+  <!-- 第一、二行：场景白描，陈述句，不加修辞。每行 ≤ 9 字（108px × 9 = 972px，内容宽 1074px） -->
+  <div class="q1">第一行写场景</div>
+  <div class="q1" style="margin-top:10px">第二行写人和动作</div>
+  <!-- 第三行：2-4 字的短促落点，橙色放大，是全图唯一视觉焦点 -->
+  <div class="q2">落点</div>
+</div>
+
+<!-- 承诺句：一句话交代这篇给什么，28 字以内；不喊口号 -->
+<div class="promise">一句话说清这篇解决什么，28 字以内</div>
+
+<div class="foot"><div class="fs">系列名</div><div class="pg">01 / 07</div></div>
+</body></html>

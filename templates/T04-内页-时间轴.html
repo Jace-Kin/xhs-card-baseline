@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T04 内页·时间轴</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·时间轴（来源：14-06 两次机会）
+   适用：一条流程上有 3-5 个关键节点，且节点间"间隔长短"本身是信息
+   纪律：x 坐标必须按真实日期比例换算（写注释留下公式）；
+        节点 3 类：实心橙=当前最关键、实心蓝=已定、空心=被动等待；
+        时间轴下方 3 行卡，每行一个节点，行内给"该做什么" */
+.axis svg{display:block;width:1074px;height:280px}
+.rows{flex:1;display:flex;flex-direction:column;gap:20px;margin-top:10px;min-height:0}
+.row3{flex:1 1 auto;display:flex;border:2px solid var(--rule);border-radius:var(--r-card-l);
+  background:var(--write);overflow:hidden}
+.row3 .when{flex:none;width:244px;white-space:nowrap;padding:28px 0 0 30px;
+  border-right:1px dashed var(--rule-dash)}
+.row3 .when b{display:block;font-family:var(--num);font-size:52px;font-weight:700;
+  color:var(--ink);line-height:1.15}
+.row3 .when span{display:block;font-size:24px;color:var(--t5);margin-top:12px;letter-spacing:1px}
+.row3 .what{flex:1;padding:26px 32px;display:flex;flex-direction:column;justify-content:center}
+.row3 .t{font-size:34px;font-weight:900;color:var(--ink);line-height:1.4}
+.row3 .d{font-size:26px;color:var(--t2);line-height:var(--lh-body);margin-top:8px}
+.row3 .g{font-size:24px;color:var(--t5);line-height:1.55;margin-top:10px;text-wrap:balance}
+.row3.hot{border-color:var(--accent);background:var(--tint-accent)}
+.row3.hot .when{border-right-color:var(--tint-accent-line)}
+.row3.hot .when b,.row3.hot .t{color:var(--accent)}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">眉 标</div>
+  <div class="h1">一句话说清<em>时间怎么走</em></div>
+  <div class="h2">补一句：说明节点以哪份文件为准，或提醒日期可能调整</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <div class="axis">
+    <!-- x = 40 + 距基准日天数 × 7.151（1074 宽 / 150 天）
+         节点改成你自己的日期时，必须重算并改注释，不能目测摆 -->
+    <svg viewBox="0 0 1074 280" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="170" x2="1034" y2="170" stroke="#DED5C6" stroke-width="2"/>
+      <rect x="47" y="162" width="107" height="16" rx="8" fill="#1E3A5F"/>
+      <text x="40" y="132" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#1E3A5F">距节点 15 天</text>
+      <text x="30" y="222" font-family="NotoSC,sans-serif" font-size="24" fill="#8593A3">现在</text>
+      <line x1="170" y1="170" x2="320" y2="170" stroke="#C9BFAE" stroke-width="3" stroke-dasharray="8 7"/>
+      <text x="244" y="152" font-family="NotoSC,sans-serif" font-size="24" fill="#8593A3" text-anchor="middle">等待期</text>
+      <rect x="346" y="160" width="496" height="20" rx="10" fill="#E5673C"/>
+      <text x="594" y="134" font-family="NotoSC,sans-serif" font-size="28" font-weight="800" fill="#1E3A5F" text-anchor="middle">中间还有 <tspan font-family="Georgia,serif" font-size="68" font-weight="700" fill="#E5673C">73</tspan> 天</text>
+      <line x1="871" y1="170" x2="1021" y2="170" stroke="#C9BFAE" stroke-width="3" stroke-dasharray="8 7"/>
+      <text x="945" y="152" font-family="NotoSC,sans-serif" font-size="24" fill="#8593A3" text-anchor="middle">等待期</text>
+      <circle cx="154.4" cy="170" r="17" fill="#E5673C"/>
+      <circle cx="333.2" cy="170" r="13" fill="#FBF7F1" stroke="#1E3A5F" stroke-width="4"/>
+      <circle cx="855.2" cy="170" r="17" fill="#1E3A5F"/>
+      <circle cx="1034" cy="170" r="13" fill="#FBF7F1" stroke="#1E3A5F" stroke-width="4"/>
+      <text x="154.4" y="230" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#E5673C" text-anchor="middle">12.12</text>
+      <text x="154.4" y="264" font-family="NotoSC,sans-serif" font-size="24" font-weight="700" fill="#E5673C" text-anchor="middle">节点一</text>
+      <text x="333.2" y="230" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#1E3A5F" text-anchor="middle">1.6</text>
+      <text x="333.2" y="264" font-family="NotoSC,sans-serif" font-size="24" fill="#6B7B8D" text-anchor="middle">节点二</text>
+      <text x="855.2" y="230" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#1E3A5F" text-anchor="middle">3.20</text>
+      <text x="855.2" y="264" font-family="NotoSC,sans-serif" font-size="24" font-weight="700" fill="#1E3A5F" text-anchor="middle">节点三</text>
+      <text x="1074" y="230" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#1E3A5F" text-anchor="end">4.14</text>
+      <text x="1074" y="264" font-family="NotoSC,sans-serif" font-size="24" fill="#6B7B8D" text-anchor="end">节点四</text>
+    </svg>
+  </div>
+
+  <div class="rows">
+    <div class="row3 hot">
+      <div class="when"><b>12.12</b><span>2026 · 第一次</span></div>
+      <div class="what">
+        <div class="t">这个节点该做什么</div>
+        <div class="d">一句具体动作，说明为什么现在做。</div>
+        <div class="g">附带信息：准考证打印时间、需要带的材料。</div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="when"><b>1.6</b><span>2027 · 出分</span></div>
+      <div class="what">
+        <div class="t">出分当天要做的判断</div>
+        <div class="d">分支一：结果好 → 怎么办。<b>分支二：结果不好 → 怎么办</b>。</div>
+        <div class="g">补充：还有没有其他申请渠道。</div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="when"><b>3.20</b><span>2027 · 第二次</span></div>
+      <div class="what">
+        <div class="t">第二次机会怎么用</div>
+        <div class="d">只练第一次没把握的部分，<b>不要重复练已经会的</b>。</div>
+        <div class="g">附带：成绩查询日、准考证打印窗口。</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">来源：<b>机构 + 文件名 + 发布日期</b>；时间节点与准考证打印窗口以此为准；日期若有调整，以最新通知为准。</div>
+</div>
+
+<div class="foot"><div class="fs">系列名</div><div class="pg">06 / 07</div></div>
+</body></html>

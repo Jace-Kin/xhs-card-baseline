@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T05 内页·编辑网格</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·编辑网格（来源：12-05 六个误判）
+   适用：要一次摆开 6 条"常见说法 vs 更准判断"
+   纪律：上半一张结构图（三角/象限/漏斗任选）+ 三条边际说明；
+        下半 2 列 x 3 行，左"旧说法"加删除线，右"新判断"；
+        收尾用引语块，不喊口号。
+   容量：24px 正文下，本页最多承载 6 条，每条新判断 ≤ 40 字；超了就拆页。 */
+.tri{display:flex;align-items:center;gap:40px;
+  border-bottom:2px solid var(--rule);padding-bottom:26px;flex:none}
+.tri svg{flex:none}
+.tri .info{flex:1}
+.tri .tt{font-size:34px;font-weight:900;color:var(--ink);margin-top:6px}
+.tri .tt em{font-style:normal;color:var(--accent)}
+.tri .d{font-size:24px;color:var(--t3);line-height:var(--lh-body);margin-top:10px}
+.tri .edges{display:flex;gap:14px;margin-top:18px}
+.tri .ed{flex:1;border-top:2px solid var(--rule);padding-top:10px}
+.tri .ed .p{font-size:24px;font-weight:800;color:var(--ink)}
+.tri .ed .g{font-size:24px;color:var(--t6);margin-top:4px;line-height:1.4}
+.tri .ed .g b{color:var(--accent)}
+.mis{flex:1;display:flex;flex-direction:column;padding-top:26px;min-height:0}
+.mis .st{display:flex;align-items:baseline;gap:16px;margin-bottom:16px}
+.mis .st .t{font-size:27px;font-weight:900;color:var(--ink)}
+.mis .st .t em{font-style:normal;color:var(--accent)}
+.mis .st .s{font-family:var(--num);font-size:20px;color:var(--t6);margin-left:auto;font-style:italic}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:34px;
+  flex:1;align-content:stretch}
+.item{display:flex;gap:16px;padding:24px 0;border-top:1px solid var(--rule)}
+.item .n{font-family:var(--num);font-size:34px;line-height:1;color:var(--t9);flex:none;width:42px}
+.item .c{flex:1;min-width:0}
+.item .old{font-size:24px;color:var(--t6);text-decoration:line-through;
+  text-decoration-color:var(--accent);text-decoration-thickness:2px;line-height:1.4}
+.item .new{font-size:24px;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.5}
+.item .new b{color:var(--accent)}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">眉 标</div>
+  <div class="h1">三个方向不可能全要<em>总得让一个</em></div>
+  <div class="h2">副标题：先排掉常见误判，再谈方法</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <!-- 结构图：三顶点互斥；一条边描橙＝这条边上的取舍可以谈 -->
+  <div class="tri">
+    <svg width="330" height="250" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <line x1="200" y1="28" x2="40" y2="258" stroke="#1E3A5F" stroke-width="3"/>
+      <line x1="200" y1="28" x2="360" y2="258" stroke="#9AA6B4" stroke-width="3"/>
+      <line x1="40" y1="258" x2="360" y2="258" stroke="#E5673C" stroke-width="3"/>
+      <circle cx="200" cy="28" r="7" fill="#1E3A5F"/>
+      <circle cx="40" cy="258" r="7" fill="#E5673C"/>
+      <circle cx="360" cy="258" r="7" fill="#1E3A5F"/>
+      <text x="200" y="16" text-anchor="middle" font-size="26" font-weight="700" fill="#1E3A5F" font-family="NotoSC,sans-serif">维一</text>
+      <text x="40" y="292" text-anchor="middle" font-size="26" font-weight="700" fill="#1E3A5F" font-family="NotoSC,sans-serif">维二</text>
+      <text x="360" y="292" text-anchor="middle" font-size="26" font-weight="700" fill="#1E3A5F" font-family="NotoSC,sans-serif">维三</text>
+    </svg>
+    <div class="info">
+      <div class="tt">抓两个，<em>给第三个划底线</em></div>
+      <div class="d">一句解释互斥机制：为什么三者无法同时满足。</div>
+      <div class="edges">
+        <div class="ed"><div class="p">组合一</div><div class="g">适合谁 · <b>可让哪个</b></div></div>
+        <div class="ed"><div class="p">组合二</div><div class="g">适合谁 · <b>可让哪个</b></div></div>
+        <div class="ed"><div class="p">组合三</div><div class="g">适合谁 · <b>可让哪个</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mis">
+    <div class="st"><span class="t">六个常听到的说法，<em>和更准的判断</em></span><span class="eyebrow">Myth &amp; Fact</span></div>
+    <div class="mgrid">
+      <div class="item"><div class="n">01</div><div class="c"><div class="old">旧说法，一句话</div><div class="new">更准的判断，<b>带具体数字或条件</b></div></div></div>
+      <div class="item"><div class="n">02</div><div class="c"><div class="old">旧说法，一句话</div><div class="new">更准的判断，说清在什么前提下成立</div></div></div>
+      <div class="item"><div class="n">03</div><div class="c"><div class="old">旧说法，一句话</div><div class="new">更准的判断，<b>引一处可查来源</b></div></div></div>
+      <div class="item"><div class="n">04</div><div class="c"><div class="old">旧说法，一句话</div><div class="new">更准的判断，给判断依据不给结论</div></div></div>
+      <div class="item"><div class="n">05</div><div class="c"><div class="old">旧说法，一句话</div><div class="new">更准的判断，点出实际限制条件</div></div></div>
+      <div class="item"><div class="n">06</div><div class="c"><div class="old">旧说法，一句话</div><div class="new">更准的判断，补一条时间限定</div></div></div>
+    </div>
+  </div>
+
+  <div class="keybox" style="margin-top:20px">
+    <div class="t">一句能被记住的判断</div>
+    <div class="m">把这一页的六条收成一句：<b>先定不可让的那一个</b>，剩下两个才有比较的意义。</div>
+  </div>
+  <div class="quote">
+    <div class="q">“</div>
+    <div class="t"><b>先想清自己的方向</b>，再拿数据去圈范围，一步步来。</div>
+  </div>
+  <div class="src" style="margin-top:10px">依据：<b>机构 + 文件名 + 发布日期</b>；文中数字须标清统计年度与口径。</div>
+</div>
+
+<div class="foot"><div class="fs">系列名</div><div class="pg">05 / 09</div></div>
+</body></html>

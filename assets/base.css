@@ -1,0 +1,490 @@
+/* ============================================================
+   图卡风格基线 v1.0 · base.css
+   来源：04-发布/12、13、14 三篇成品的实际渲染代码归并
+   用途：小红书 图文卡片（1242×1656）统一设计令牌与组件
+   纪律：任何新卡片只允许【组合】本文件组件 + 【新增】业务结构，
+        不允许自行发明颜色、字号、边框、阴影
+   ============================================================ */
+
+/* ---------- 0. 字体 ---------- */
+@font-face{
+  font-family:'NotoSC';
+  src:url('file:///C:/Windows/Fonts/NotoSansSC-VF.ttf');
+  font-weight:100 900;
+  font-display:block;
+}
+
+:root{
+  /* 画布 */
+  --W:1242px; --H:1656px;
+  --pad-x:84px;              /* 左右页边距，全篇唯一值 */
+  --pad-top-cover:118px;
+  --pad-top-inner:74px;
+  --pad-bottom:100px;
+  --content-w:1074px;        /* 1242 - 84*2 */
+
+  /* 核心三色 */
+  --paper:#FBF7F1;           /* 纸底 */
+  --ink:#1E3A5F;             /* 墨蓝：主文字 / chip 底 */
+  --accent:#E5673C;          /* 朱砂：结论 / 风险 / 日期 */
+
+  /* 中性阶（由深到浅，只用这几级） */
+  --t1:#22364F;              /* 正文·最深 */
+  --t2:#3D4E63;              /* 正文 */
+  --t3:#5B6B7E;              /* 正文·次 */
+  --t4:#6B7B8D;              /* 辅助说明 */
+  --t5:#8593A3;              /* 弱化 */
+  --t6:#9AA6B4;              /* 注释 / 来源 */
+  --t7:#B0A999;              /* 页脚系列名 */
+  --t8:#C9BFAE;              /* 编号底纹 / 点线 */
+  --t9:#D9CEBC;              /* 编号底纹·浅 */
+
+  /* 线与底 */
+  --rule:#DED5C6;            /* 标准分割线 1px / 粗线 2px */
+  --rule-fine:#E8E0D2;       /* 极细网格线 */
+  --rule-dash:#E4DACA;       /* 虚线 */
+  --tint-warm:#F0E8DA;       /* 米黄块 */
+  --tint-warm2:#F3ECE1;      /* 米黄块·浅（周末底） */
+  --tint-accent:#FDF1EA;     /* 浅橙底：重点块 */
+  --tint-accent-line:#F2C2AE;/* 浅橙描边 */
+  --write:#FFF;              /* 卡内白 */
+  --chip-fg:#FDF6EC;         /* chip 文字 */
+
+  /* 字体栈 */
+  --sans:'NotoSC','Microsoft YaHei',sans-serif;
+  --num:Georgia,'Times New Roman',serif;     /* 数字 / 日期 / 页码 / 拉丁短语 */
+  --mono:Consolas,'Courier New',monospace;   /* 网址 / 代码 */
+
+  /* 字号阶梯（px，画布坐标，不再缩放） */
+  --fs-mega:290px;   /* 封面巨号数字 */
+  --fs-mega-s:150px; /* 巨号单位 / 次级巨号 */
+  --fs-display:186px;/* 封面对比大字 */
+  --fs-l1:148px;     /* 封面主标题 */
+  --fs-l2:112px;
+  --fs-l3:104px;     /* 内页特大标题/公式 */
+  --fs-h1:76px;      /* 内页标题（默认） */
+  --fs-h1-s:66px;    /* 内页标题（信息多时） */
+  --fs-h2:26px;      /* 副标题 / 导语 */
+  --fs-lead:30px;    /* 封面承诺句 */
+  --fs-body:24px;    /* 正文基准＝可读性红线，任何语义文字不得低于此值 */
+  --fs-note:20px;    /* 来源 / 注释 / 子标注（机检下限） */
+  --fs-micro:17px;   /* 仅限页脚、角标 */
+
+  /* 行高 */
+  --lh-tight:1.2;
+  --lh-head:1.42;   /* 标题用；巨号字 ≥1.46 防字形裁剪 */
+  --lh-num:1.12;
+  --lh-body:1.6;
+  --lh-loose:1.75;
+
+  /* 字距 */
+  --ls-chip:4px;
+  --ls-tight:-1px;
+  --ls-label:3px;
+  --ls-wide:5px;
+
+  /* 圆角 */
+  --r-pill:999px;
+  --r-card:6px;
+  --r-card-l:8px;
+  --r-mark:3px;
+
+  /* 间距阶梯（7 档）：新代码的 margin / gap 只能用这 7 个值，
+     禁止随手写 6/16/22/30 这类“顺手值”——那正是每套图间距都不一样的根因。
+     存量组件里还有 4/6/16/18/24/32 等值，属历史欠账，改动会带来版面位移，
+     逐步归并，不要一次性替换。 */
+  --sp-0:4px;    /* 行内：标签与文字之间 */
+  --sp-1:8px;    /* 紧：小元素衔接 */
+  --sp-2:14px;   /* 常规：同级元素之间 */
+  --sp-3:20px;   /* 中：块与块之间 */
+  --sp-4:28px;   /* 松：模块之间 */
+  --sp-5:36px;   /* 更松：页头与正文之间 */
+  --sp-6:56px;   /* 段：大段落、封面留白 */
+}
+
+/* ---------- 1. 页面骨架 ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+
+body.page{
+  width:var(--W);height:var(--H);
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:var(--fs-body);   /* 兜底正文 24px，未设字号的结构文字不会掉到浏览器默认 16px */
+  overflow:hidden;
+  position:relative;
+  padding:var(--pad-top-inner) var(--pad-x) var(--pad-bottom);
+  display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+body.page.cover{padding:var(--pad-top-cover) var(--pad-x) 0}
+
+.head,.body,.foot{position:relative;z-index:5}
+.body{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- 2. 纸感层（三层，固定顺序，不可增删） ---------- */
+.tex{position:absolute;left:0;top:0;width:100%;height:100%;z-index:9;pointer-events:none}
+.tex.fiber{opacity:.16;mix-blend-mode:multiply}
+.tex.dust{opacity:.16;mix-blend-mode:multiply}
+.grid{position:absolute;inset:0;z-index:9;pointer-events:none;
+  background-image:radial-gradient(circle,var(--ink) 1.2px,transparent 1.2px);
+  background-size:26px 26px;opacity:.09;mix-blend-mode:multiply}
+
+/* ---------- 3. 页头元件 ---------- */
+.chip{
+  display:inline-block;align-self:flex-start;   /* body 是 flex 列，不加这句会被拉成通长 */
+  background:var(--ink);color:var(--chip-fg);
+  font-size:24px;line-height:24px;font-weight:700;letter-spacing:var(--ls-chip);
+  padding:8px 24px;border-radius:var(--r-pill);
+}
+.badge{
+  display:inline-block;align-self:flex-start;   /* 同上：眉标必须只包住文字 */
+  background:var(--ink);color:var(--chip-fg);
+  font-size:26px;font-weight:700;letter-spacing:3px;
+  padding:10px 26px;border-radius:var(--r-pill);
+}
+
+.h1{
+  font-size:var(--fs-h1);font-weight:900;
+  font-variation-settings:'wght' 900;
+  color:var(--ink);line-height:var(--lh-head);
+  margin-top:28px;letter-spacing:var(--ls-tight);
+  text-wrap:balance;
+}
+.h1.dense{font-size:var(--fs-h1-s);margin-top:32px;line-height:1.34}
+.h1.tight{letter-spacing:1px;line-height:var(--lh-tight)}
+.h1 em{font-style:normal;color:var(--accent)}
+.h1 .op{font-weight:400;color:var(--t7);margin:0 18px}
+
+.h2{font-size:var(--fs-h2);color:var(--t4);margin-top:14px;line-height:1.5;text-wrap:balance}
+.h2 b{color:var(--ink);font-weight:800}
+
+.rule-top{height:2px;background:var(--rule);margin-top:30px}
+
+/* 眉标：橙色小字 + 编号（分节用） */
+.sec{
+  font-family:var(--num);font-size:16px;color:var(--accent);
+  letter-spacing:var(--ls-label);margin-bottom:12px;
+}
+.sec .n{color:var(--t9);margin-right:10px}
+
+/* ---------- 4. 页脚（全篇统一，不可改位置） ---------- */
+.foot{
+  position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:44px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1px solid var(--rule);padding-top:14px;z-index:5;
+}
+.foot .fs{font-size:24px;color:var(--t7);letter-spacing:3px}
+.foot .pg{font-family:var(--num);font-size:24px;color:var(--t6);letter-spacing:2px}
+
+/* ---------- 5. 强调元件 ---------- */
+b,strong{color:var(--ink);font-weight:800}
+em.acc{font-style:normal;color:var(--accent);font-weight:800}
+
+/* 左侧橙线高亮条：一句结论 */
+.hl{
+  margin-top:36px;display:flex;align-items:center;gap:18px;
+  border-left:6px solid var(--accent);padding:4px 0 4px 20px;
+}
+.hl .k{font-size:28px;font-weight:900;color:var(--accent);white-space:nowrap}
+.hl .m{font-size:26px;color:var(--t2)}
+
+/* 全宽重点块：结论 / 风险 */
+.keybox{
+  background:var(--tint-accent);border-left:10px solid var(--accent);
+  border-radius:var(--r-card);padding:18px 26px;
+}
+.keybox .t{font-size:30px;font-weight:900;color:var(--accent)}
+.keybox .m{font-size:24px;color:var(--t2);line-height:var(--lh-body);margin-top:8px}
+
+/* 标签：官方 / 建议 / 常见失分 */
+.tag{
+  display:inline-block;align-self:flex-start;   /* 卡片是 flex 列，不加会被拉成卡宽 */
+  font-size:22px;font-weight:800;
+  padding:2px 10px;border-radius:var(--r-mark);margin-top:16px;
+}
+.tag.off{background:var(--ink);color:var(--chip-fg)}
+.tag.kb{border:2px solid var(--accent);color:var(--accent)}
+.tag.tip{border:1px solid var(--accent);color:var(--accent);
+  font-family:var(--num);font-size:14px;font-weight:400;letter-spacing:2px;padding:1px 8px}
+.tg-d{font-size:24px;color:var(--t2);line-height:1.55;margin-top:6px}
+.tg-d b{color:var(--ink)}
+
+/* ---------- 6. 注释 / 来源 ---------- */
+.src{font-size:20px;color:var(--t6);margin-top:14px;line-height:1.6}
+.src b{color:var(--ink);font-weight:800}
+.note{font-size:20px;color:var(--t6);line-height:1.6;margin-top:16px;font-style:italic}
+.fine{font-size:20px;line-height:1.6;color:var(--t6)}
+/* 行内子标注：键值行里的第二行说明、括号补充 */
+.sub{font-size:20px;font-weight:400;color:var(--t6);line-height:1.4}
+/* 拉丁文眉标：Myth & Fact 这类装饰性英文，不承载信息 */
+.eyebrow{font-family:var(--num);font-size:20px;font-style:italic;
+  color:var(--t6);letter-spacing:1px}
+
+/* ---------- 7. 卡片 ---------- */
+.card{
+  border:2px solid var(--rule);border-radius:var(--r-card);background:var(--write);
+  padding:26px 24px;display:flex;flex-direction:column;min-width:0;
+}
+.card.hot{border-color:var(--accent);background:var(--tint-accent)}
+.card .hd{display:flex;align-items:baseline;gap:12px;
+  padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.card.hot .hd{border-bottom-color:var(--tint-accent-line)}
+.card .no{font-family:var(--num);font-size:34px;color:var(--t8);line-height:1.12;flex:none}
+.card.hot .no{color:var(--accent)}
+.card .nm{font-size:30px;font-weight:900;color:var(--ink)}
+
+.cols{display:flex;gap:24px;flex:1;min-height:0}
+.cols>.card{flex:1}
+
+/* ---------- 8. 行式清单（键值 / 对照） ---------- */
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:baseline;gap:22px;padding:15px 0;border-top:1px solid var(--rule)}
+.row:first-child{border-top:2px solid var(--ink)}
+.row .k{flex:none;width:170px;font-size:24px;font-weight:900;color:var(--ink)}
+.row .v{flex:1;font-size:24px;color:var(--t2);line-height:1.6}
+.row.hot{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);
+  background:var(--tint-accent);padding-left:14px;padding-right:14px;margin-top:4px}
+.row.hot .k{color:var(--accent)}
+
+/* 编号列表（编辑式，等高分栏） */
+.elist{flex:1;display:flex;flex-direction:column}
+.elist .it{flex:1;display:flex;align-items:center;border-top:1px solid var(--rule)}
+.elist .it:first-child{border-top:none}
+.elist .in{display:flex;gap:30px;align-items:baseline;width:100%}
+.elist .no{font-family:var(--num);font-size:52px;color:var(--accent);flex:none;width:80px;line-height:1}
+.elist .tt{font-size:42px;font-weight:900;color:var(--ink);line-height:1.3}
+.elist .d{font-size:23px;color:var(--t2);line-height:var(--lh-loose);margin-top:14px}
+
+/* ---------- 9. 表 / 刻度 ---------- */
+.ttab{width:100%;border-collapse:collapse}
+.ttab th{font-size:16px;font-weight:400;color:var(--t6);text-align:left;
+  padding:0 0 10px;border-bottom:2px solid var(--ink);letter-spacing:2px}
+.ttab td{font-size:24px;font-weight:800;color:var(--ink);
+  padding:13px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ttab .num{font-family:var(--num);font-size:19px;font-weight:700;color:var(--t4);margin-right:10px}
+
+/* 点线引导（规则速览） */
+.dotted{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:3px solid var(--ink)}
+.dotted .dr{display:flex;flex-direction:column;justify-content:center;
+  border-bottom:1px solid var(--rule);padding:14px 0}
+.dotted .hd{display:flex;align-items:baseline;gap:14px}
+.dotted .no{font-family:var(--num);font-size:28px;color:var(--t8);flex:none;width:40px}
+.dotted .ttl{font-size:32px;font-weight:900;color:var(--ink);flex:none}
+.dotted .dots{flex:1;border-bottom:2px dotted var(--t8);margin:0 6px;transform:translateY(-8px)}
+.dotted .val{font-family:var(--num);font-size:30px;font-weight:700;color:var(--accent);flex:none;white-space:nowrap}
+.dotted .dsc{font-size:24px;color:var(--t2);line-height:var(--lh-body);margin-top:12px;padding-left:54px}
+
+/* ---------- 10. 引语收束 ---------- */
+.quote{
+  margin-top:22px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  padding:16px 0;display:flex;gap:20px;align-items:baseline;
+}
+.quote .q{font-family:var(--num);font-size:40px;line-height:1.4;color:var(--accent)}
+.quote .t{font-size:24px;color:var(--t2);line-height:var(--lh-body)}
+.quote .t b{color:var(--accent)}
+
+/* ---------- 11. 封面专用 ---------- */
+.cover .q-wrap{margin-top:250px;flex:none}
+.cover .q1{font-size:108px;font-weight:900;color:var(--ink);line-height:var(--lh-head);letter-spacing:2px}
+/* 巨号一行：line-height 必须 ≥1.46，否则字形会溢出本行，被机检判为"截断" */
+.cover .q2{font-size:186px;font-weight:900;color:var(--accent);line-height:1.46;
+  letter-spacing:10px;margin-top:28px}
+.cover .promise{margin-top:100px;font-size:28px;color:var(--t6);letter-spacing:1px;line-height:1.5}
+
+/* 封面·细字 kicker + 波浪线 */
+.kick{display:flex;align-items:center;gap:24px;width:820px}
+.kick span{font-size:60px;font-weight:300;
+  font-variation-settings:'wght' 300;letter-spacing:8px;flex:none;line-height:1.45}
+.kick .wv{flex:1;display:flex;align-items:center;gap:6px;height:64px;overflow:hidden}
+.kick .wv i{display:block;width:7px;border-radius:4px;background:var(--ink);flex:none}
+.kick .wv i.o{background:var(--accent)}
+
+/* 封面·巨号数字 */
+.big{font-size:var(--fs-mega);font-weight:900;
+  font-variation-settings:'wght' 900;color:var(--accent);
+  line-height:1.45;letter-spacing:-10px;margin-top:-56px;margin-bottom:-86px;white-space:nowrap}
+.big small{font-size:var(--fs-mega-s);letter-spacing:0;margin-left:14px}
+
+/* 封面·目录 */
+.toc{width:560px}
+.toc .lab{font-size:26px;color:var(--accent);font-weight:800;letter-spacing:var(--ls-label);
+  padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.toc .it{display:flex;align-items:baseline;gap:20px;padding:32px 0;border-bottom:1px solid var(--rule)}
+.toc .no{font-family:var(--num);font-size:30px;color:var(--accent);flex:none;width:44px}
+.toc .tt{font-size:34px;font-weight:800;color:var(--ink)}
+
+/* 封面·日期刻度（竖排时间线） */
+.dlab{font-size:24px;color:var(--t5);font-weight:700;letter-spacing:3px}
+.dates{width:420px;border-left:2px solid var(--rule);padding:4px 0 4px 30px;
+  display:flex;flex-direction:column;gap:20px}
+.dates div{display:flex;align-items:baseline;gap:18px;position:relative}
+.dates div::before{content:'';position:absolute;left:-39px;top:50%;margin-top:-8px;
+  width:10px;height:10px;border-radius:50%;background:var(--paper);border:3px solid var(--t7)}
+.dates div:first-child::before{background:var(--accent);border-color:var(--accent)}
+.dates b{font-family:var(--num);font-size:38px;font-weight:700;color:var(--t2);line-height:1.3;width:120px}
+.dates div:first-child b{color:var(--accent)}
+.dates span{font-size:26px;color:var(--t4);line-height:1.45}
+
+/* 封面·票据戳（日期 / 准考证意象） */
+.stamp{
+  position:absolute;right:var(--pad-x);top:var(--pad-top-cover);
+  width:196px;height:120px;border:2px solid var(--t9);border-radius:var(--r-card);
+  text-align:center;color:var(--t7);font-family:var(--num);
+}
+.stamp .y{font-size:20px;letter-spacing:4px;padding-top:14px}
+.stamp .d{font-size:44px;font-weight:700;color:var(--accent);line-height:1.1;margin-top:2px;letter-spacing:2px}
+.stamp .m{font-size:15px;letter-spacing:4px;margin-top:4px;font-family:var(--sans)}
+
+/* 封面·倒计时环 */
+.cd{position:absolute;right:var(--pad-x);top:92px;width:150px;height:150px;border-radius:50%;
+  background:conic-gradient(var(--accent) 0 58%,var(--rule) 62% 100%);
+  display:grid;place-items:center;z-index:5}
+.cd>i{width:120px;height:120px;border-radius:50%;background:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.cd .n{font-size:60px;font-weight:900;font-variation-settings:'wght' 900;
+  color:var(--accent);line-height:1.45;margin:-14px 0}
+.cd .u{font-size:24px;color:var(--t5);line-height:1.45}
+
+/* 封面·条形码（准考证意象） */
+.barcode{margin-top:56px;height:34px;width:340px;opacity:.32;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,
+    var(--ink) 5px 6px,transparent 6px 11px,var(--ink) 11px 14px,transparent 14px 18px,
+    var(--ink) 18px 19px,transparent 19px 24px)}
+
+/* ---------- 12. 行动页（收尾） ---------- */
+.entry{
+  border:2px solid var(--accent);border-left:12px solid var(--accent);
+  background:var(--tint-accent);border-radius:var(--r-card);padding:32px 34px 34px;
+}
+.entry .lb{font-size:26px;color:var(--accent);font-weight:800;letter-spacing:3px}
+.entry .site{font-family:var(--mono);font-size:76px;font-weight:700;color:var(--ink);
+  line-height:1.15;margin-top:6px;letter-spacing:1px}
+.entry .d{font-size:27px;color:var(--t2);line-height:var(--lh-body);margin-top:10px}
+
+.req{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.req .rq{display:flex;align-items:center;gap:20px;border:2px solid var(--rule);
+  border-radius:var(--r-card);background:var(--write);padding:30px 26px}
+.req .rq svg{flex:none;width:64px;height:64px}
+.req .rq .t{font-size:30px;font-weight:900;color:var(--ink);line-height:1.4}
+.req .rq .s{font-size:24px;color:var(--t5);line-height:1.4;margin-top:4px}
+.req .rq.no .t{color:var(--accent)}
+
+.cta{background:var(--tint-warm);border-radius:var(--r-card);padding:20px 28px;
+  text-align:center;font-size:28px;color:var(--ink);line-height:var(--lh-body)}
+.cta b{color:var(--accent)}
+
+/* ---------- 13. 插画位 ---------- */
+.art{background-repeat:no-repeat;background-position:center top;background-size:contain;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
+.banner{background-repeat:no-repeat;background-position:center top;
+  -webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
+
+/* ---------- 14. 信息可视化组件（v2.0 设计档，visual-first） ----------
+   纪律：viz-* 必须承担真实信息，不能是装饰；与正文不得重复同一结论。
+   所有配色只用既有令牌；SVG 内标注字级按成品像素倒推（≥16px）。
+   ------------------------------------------------------------------ */
+
+/* 14.1 条形/面积编码：宽度 = 数值（分值/人数/占比） */
+.viz-bar{display:flex;flex-direction:column;gap:14px}
+.viz-bar .vb{display:flex;align-items:center;gap:18px}
+.viz-bar .vb .lb{font-size:26px;color:var(--t2);width:180px;flex:none;line-height:1.4}
+.viz-bar .vb .track{flex:1;height:56px;background:var(--tint-warm2);border-radius:var(--r-card-s)}
+.viz-bar .vb .fill{height:100%;border-radius:var(--r-card-s);background:var(--ink);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:14px}
+.viz-bar .vb .fill.hot{background:var(--accent)}
+.viz-bar .vb .fill .v{font-family:var(--num);font-size:30px;font-weight:700;color:var(--write)}
+.viz-bar .vb .note{font-size:20px;color:var(--t5);width:200px;flex:none}
+
+/* 14.2 时间轴（真实比例）：给 SVG 容器用，节点由模板内联 SVG 绘制 */
+.viz-axis{width:100%;position:relative}
+.viz-axis svg{display:block;width:100%}
+.viz-axis .axis-cap{font-family:var(--num);font-size:20px;color:var(--t5);letter-spacing:2px}
+
+/* 14.3 半圆仪表：比例=角度，圆心/半径由模板按数据算 */
+.viz-gauge{width:100%;position:relative}
+.viz-gauge svg{display:block;width:100%}
+.viz-gauge .gauge-cap{font-family:var(--num);font-size:20px;color:var(--accent);letter-spacing:3px}
+
+/* 14.4 流程带：横向步骤，焦点站橙色 */
+.viz-flow{display:flex;align-items:stretch;gap:0;width:100%}
+.viz-flow .step{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px 8px;border-top:4px solid var(--rule);position:relative}
+.viz-flow .step:after{content:'→';position:absolute;right:0;top:-30px;color:var(--t8);
+  font-size:26px;font-weight:900;line-height:1}
+.viz-flow .step:last-child:after{content:none}
+.viz-flow .step .no{font-family:var(--num);font-size:24px;color:var(--t5)}
+.viz-flow .step .t{font-size:24px;font-weight:800;color:var(--ink);text-align:center;line-height:1.4;margin-top:6px}
+.viz-flow .step.hot{border-top-color:var(--accent)}
+.viz-flow .step.hot .no,.viz-flow .step.hot .t{color:var(--accent)}
+
+/* 14.5 决策树/互斥图：给 SVG 容器用 */
+.viz-tree{width:100%;position:relative}
+.viz-tree svg{display:block;width:100%}
+
+/* 14.6 波形/信号对照：竖条由模板 JS 固定数组生成（可复现） */
+.viz-wave{display:flex;align-items:flex-end;gap:3px;height:120px}
+.viz-wave i{display:block;flex:1;background:var(--ink);opacity:.7;min-width:2px}
+.viz-wave i.hot{background:var(--accent);opacity:1}
+.viz-wave .gap-v{width:4px;background:var(--accent);align-self:stretch;opacity:1}
+
+/* 14.7 信息型表格：表头墨蓝底线，行 hairline（区别于普通文字块） */
+.viz-table{width:100%;border-collapse:collapse}
+.viz-table th{font-size:24px;color:var(--t5);font-weight:700;text-align:left;
+  padding:10px 14px;border-bottom:2px solid var(--ink);letter-spacing:1px}
+.viz-table td{font-size:24px;color:var(--t2);padding:14px;border-bottom:1px solid var(--rule);line-height:1.5}
+.viz-table td.num{font-family:var(--num);font-weight:700;color:var(--ink);text-align:right}
+.viz-table tr.hot td{color:var(--accent);font-weight:800}
+
+/* 14.8 插画位（信息型）：aspect-ratio 锁比例，标注 SVG 与底图 1:1 对位 */
+.figure{position:relative;width:100%;overflow:hidden}
+.figure .pic{position:absolute;inset:0;background-repeat:no-repeat;background-position:center;
+  background-size:cover}
+.figure svg{position:absolute;inset:0;width:100%;height:100%}  /* viewBox 与底图同尺寸，preserveAspectRatio=none */
+.figure .cap{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--write);
+  font-size:24px;line-height:1.5;padding:10px 18px}
+.figure .cap b{color:var(--accent)}
+
+/* ---------- 15. 编辑层级组件（v2.1，06-编辑排版规范） ----------
+   七级层级：kicker / headline / deck / lead / subhead / body / caption。
+   规则见 06-编辑排版与图标系统-v1.0.md §1。
+   ---------------------------------------------------------------- */
+.ed-kicker{font-family:var(--num);font-size:20px;font-weight:700;color:var(--accent);
+  letter-spacing:var(--ls-label);text-transform:uppercase}
+.ed-lead{font-size:30px;font-weight:600;color:var(--t2);line-height:1.55;
+  border-left:8px solid var(--ink);padding-left:20px;margin-top:20px}
+.ed-subhead{font-size:32px;font-weight:800;color:var(--ink);line-height:1.4;
+  margin-top:28px;margin-bottom:14px}
+.ed-body{max-width:900px;font-size:24px;line-height:var(--lh-body);color:var(--t2)}
+.ed-pull{border-left:8px solid var(--accent);padding:14px 24px;margin:20px 0;
+  font-size:42px;font-weight:800;line-height:1.42;color:var(--ink)}
+.ed-pull b{color:var(--accent)}
+.ed-dropcap{float:left;font-family:var(--num);font-size:76px;font-weight:700;
+  line-height:1;color:var(--ink);margin:4px 14px 0 0}
+
+/* ---------- 16. 图标系统（v2.1，24/48 网格） ----------
+   所有图标 SVG：viewBox 0 0 24 24，stroke-width 2，round cap/join，currentColor。
+   规则见 06-编辑排版与图标系统-v1.0.md §4。
+   ---------------------------------------------------------------- */
+.ic{width:24px;height:24px;flex:none;display:inline-block;vertical-align:-11.5%}
+.ic svg{width:100%;height:100%;display:block}
+.ic-40{width:40px;height:40px}
+.ic-48{width:48px;height:48px}
+.ic-item{display:flex;align-items:flex-start;gap:var(--sp-1)}
+.ic-item .ic{margin-top:2px}
+.ic-item .t{font-size:24px;line-height:1.5;color:var(--t2)}
+.ic-item .t b{color:var(--ink)}
+.ic-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+.ic-grid .ic-item{align-items:center}
+.ic.hot{color:var(--accent)}
+
+/* ---------- 17. 工具类 ---------- */
+.num{font-family:var(--num)}
+.acc{color:var(--accent)}
+.muted{color:var(--t6)}
+.nowrap{white-space:nowrap}
+.balance{text-wrap:balance}
+.mt-a{margin-top:auto}
+.flex1{flex:1;min-height:0}

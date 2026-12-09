@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T10 内页·插画图解（插画+叠加标注）</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·插画图解（v2.0 设计档，来源：14 V3 P4 话筒图解）
+   适用：操作位置/设备关系/场景流程——先立官方事实再画图，中文标注由 SVG 叠加。
+   纪律（V3.3 血泪）：
+   1) 容器 aspect-ratio / SVG viewBox / 底图像素尺寸 三者严格 1:1，否则标注漂移 40px+
+   2) SVG 标注字号按成品像素倒推：容器 506px、底图 1010px 时缩放 0.50，
+      要写 30-48 单位成品才是 14-23px（与正文同级），禁写 19-27
+   3) 标注文字落在图内留白区、避开底图深色区；多组标注 Y 区间错开，不许压字
+   4) 插画风格见 tools/prompt-templates.md：扁平/深蓝+橙+米白/无文字/无渐变阴影
+   5) 图注放 .figure .cap（墨蓝底白字），不另起文字卡重复图上信息 */
+.h1{font-size:76px;font-weight:900;letter-spacing:-1px;margin-top:28px;line-height:1.42}
+.two{flex:1;display:flex;gap:28px;min-height:0}
+.two .left{flex:1.15;min-width:0;display:flex;flex-direction:column}
+.two .right{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.figwrap{flex:1;min-height:0;width:100%}
+.figwrap .figure{width:100%;height:100%}
+.figwrap .figure .pic{background-image:url('art/v3/ill-00-example.png')}
+.rows{flex:1;justify-content:center}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">北京高考 · 高三家长</div>
+  <div class="h1">插画图解页</div>
+  <div class="h2">一句话说明这张图解的是哪条权威规定</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <div class="two">
+    <div class="left">
+      <!-- 主视觉：插画底图 + 叠加标注。三者比例严格一致（见文件头纪律 1） -->
+      <div class="figwrap">
+        <div class="figure">
+          <div class="pic"></div>
+          <svg viewBox="0 0 1010 753" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 标注示例：竖向引线脊 + 逐档横线（技术制图样式，避免斜线穿越） -->
+            <circle cx="430" cy="430" r="14" fill="#1E3A5F"/>
+            <line x1="430" y1="430" x2="700" y2="430" stroke="#E5673C" stroke-width="3" stroke-dasharray="8 6"/>
+            <line x1="700" y1="430" x2="700" y2="520" stroke="#1E3A5F" stroke-width="3"/>
+            <text x="712" y="470" font-family="NotoSC,sans-serif" font-size="36" fill="#1E3A5F">标注一 · 对应原文表述</text>
+            <line x1="700" y1="520" x2="700" y2="600" stroke="#1E3A5F" stroke-width="3"/>
+            <text x="712" y="570" font-family="NotoSC,sans-serif" font-size="36" fill="#E5673C">标注二 · 关键数字</text>
+          </svg>
+        </div>
+      </div>
+      <div class="figure"><div class="cap">图注：图上每一条标注都对应<b>原文表述</b>，不是美术标注。</div></div>
+    </div>
+    <div class="right">
+      <!-- 正文：无框 hairline 行，放图上承载不了的规则/清单 -->
+      <div class="qlab" style="font-size:24px;font-weight:800;color:var(--accent);letter-spacing:3px">四 条 必 知</div>
+      <div class="rows">
+        <div class="row"><div class="k">01</div><div class="v">先核实原文事实，再画图；图上不许出现图上才有的元素。</div></div>
+        <div class="row"><div class="k">02</div><div class="v">标注字号按成品像素倒推（见文件头纪律 2）。</div></div>
+        <div class="row"><div class="k">03</div><div class="v">耳罩、湿巾等次要信息放正文，不塞进图里。</div></div>
+        <div class="row"><div class="k">04</div><div class="v">图上标注避开深色区；不可读就换深蓝或移位置。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hl" style="border-left-color:var(--accent)">
+    <div class="m">全页唯一橙块：<b>从图上读出的那条动作或判断</b>。</div>
+  </div>
+  <div class="src">来源：机构 + 文件名 + 发布日期；插画为示意图，尺寸/位置以权威原文为准。</div>
+</div>
+
+<div class="foot"><div class="fs">12月清单</div><div class="pg">00 / 00</div></div>
+</body></html>

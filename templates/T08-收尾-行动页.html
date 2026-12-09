@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T08 收尾·行动页</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 收尾·行动页（来源：14-07 入口来源）
+   适用：全篇最后一页，负责"把读者送出门"：一个入口 + 几条要求 + 一句邀请
+   纪律：入口框是整页唯一的大橙块，网址用等宽字体；
+        2x2 要求卡里，最后一张用否定态（.no）形成对比；
+        来源块放最底部，字号 20px，不抢注意力 */
+.h1{margin-top:28px}
+.req{flex:1;align-content:stretch;grid-auto-rows:1fr}
+.cta{margin-top:26px}
+.src{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="chip">眉 标</div>
+  <div class="h1">今天就能做的一件事<em>今晚</em></div>
+  <div class="h2">一句可验证的动作，带时间限定，不写“重视起来”</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <div class="entry">
+    <div class="lb">入口名称</div>
+    <div class="site">example.bjeea.cn</div>
+    <div class="d">在这里做什么，几步做完，<b>做完能得到什么</b>。</div>
+  </div>
+
+  <div class="req">
+    <div class="rq">
+      <svg viewBox="0 0 64 64"><rect x="6" y="6" width="24" height="24" rx="3" fill="#1E3A5F"/><rect x="34" y="6" width="24" height="24" rx="3" fill="#1E3A5F"/><rect x="6" y="34" width="24" height="24" rx="3" fill="#1E3A5F"/><rect x="34" y="34" width="24" height="24" rx="3" fill="#E5673C"/></svg>
+      <div><div class="t">条件一</div><div class="s">补充说明</div></div>
+    </div>
+    <div class="rq">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#1E3A5F" stroke-width="6" stroke-linecap="round"><path d="M6 24a37 37 0 0 1 52 0"/><path d="M15 34a24 24 0 0 1 34 0"/><path d="M24 44a11 11 0 0 1 16 0"/><circle cx="32" cy="53" r="4" fill="#E5673C" stroke="none"/></svg>
+      <div><div class="t">条件二</div><div class="s">补充说明</div></div>
+    </div>
+    <div class="rq">
+      <svg viewBox="0 0 64 64"><path d="M32 5 54 13v17c0 14-9 24-22 29C19 54 10 44 10 30V13Z" fill="#1E3A5F"/><path d="M14 52 52 14" stroke="#E5673C" stroke-width="6" stroke-linecap="round"/></svg>
+      <div><div class="t">条件三</div><div class="s">补充说明</div></div>
+    </div>
+    <!-- 否定态：只有一条，用来收住"别做什么" -->
+    <div class="rq no">
+      <svg viewBox="0 0 64 64"><rect x="17" y="4" width="30" height="56" rx="6" fill="none" stroke="#1E3A5F" stroke-width="5"/><circle cx="32" cy="51" r="3" fill="#1E3A5F"/><path d="M8 56 56 8" stroke="#E5673C" stroke-width="6" stroke-linecap="round"/></svg>
+      <div><div class="t">不支持什么</div><div class="s">把限制说清，减少白折腾</div></div>
+    </div>
+  </div>
+
+  <div class="cta">一句邀请：<b>拿不准的可以留言说孩子的情况</b>，说清年级和现在的卡点。</div>
+
+  <div class="src">来源：机构 + 文件名 + 发布日期（把年份写全）；题量分值等二手信息另标出处；<b>以最新通知为准</b>。</div>
+</div>
+
+<div class="foot"><div class="fs">系列名</div><div class="pg">07 / 07</div></div>
+</body></html>

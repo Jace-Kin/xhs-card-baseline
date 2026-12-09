@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T11 内页·编辑层级与图标</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 内页·编辑层级 + 图标系统（v2.1，来源 06-编辑排版与图标系统）
+   七级层级示范：kicker → headline → deck → lead → subhead → body → caption
+   图标统一 24/40 网格、2px 描边、currentColor；左右两栏 7:3 编辑张力。
+   注意：模板文字是填写说明，不是最终文案；填真实内容时保持层级功能不变。 */
+.h1{font-size:76px;font-weight:900;letter-spacing:-1px;margin-top:20px;line-height:1.42}
+.wrap{flex:1;display:flex;gap:36px;min-height:0}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.side{width:300px;flex:none;border-left:1px solid var(--rule);padding-left:28px;display:flex;flex-direction:column;justify-content:space-evenly}
+.side .lab{font-size:24px;font-weight:800;color:var(--accent);letter-spacing:3px;margin-bottom:14px}
+.ic-grid{gap:20px 14px}
+.ic-item .t{font-size:24px;line-height:1.45}
+.foot-note{margin-top:14px}
+</style></head>
+<body class="page">
+
+<svg class="tex fiber" xmlns="http://www.w3.org/2000/svg"><filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.5" numOctaves="4" result="n"/><feDiffuseLighting in="n" lighting-color="#FFFFFF" surfaceScale="1.05" diffuseConstant="1.12"><feDistantLight azimuth="45" elevation="74"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+<svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
+<div class="grid"></div>
+
+<div class="head">
+  <div class="ed-kicker">SECTION · 12月清单</div>
+  <div class="h1">编辑层级与图标</div>
+  <div class="h2">一句话 deck：这张卡用七级层级把信息分层，用统一图标帮读者扫读</div>
+  <div class="rule-top"></div>
+</div>
+
+<div class="body">
+  <div class="wrap">
+    <div class="main">
+      <!-- 第3级 lead：比正文大一号，带墨蓝左条，钩住读者 -->
+      <div class="ed-lead">开篇 lead：第一段比正文大一号，把这一页最要紧的判断先说出来。</div>
+
+      <!-- 第4级 subhead + 第5级 body：正文按段切，subhead 是中断后能续读的锚点 -->
+      <div class="ed-subhead">小标题一：层级靠对比，不只靠字号</div>
+      <div class="ed-body">正文 24px、行高 1.6，最大宽度 900px（约 37 个汉字）。眯眼测试：kicker、标题、正文应呈不同灰度。副题写具体事实，不写“这一点很重要”。</div>
+
+      <div class="ed-subhead">小标题二：图标是语言，不是贴纸</div>
+      <div class="ed-body">所有图标统一 24×24 网格、2px 描边、圆角连接、currentColor 继承。正文旁 24px，卡片重点 40px。图标旁边必须有文字标签，语义要明确。</div>
+
+      <!-- 第6级 pull quote：来自正文原句，不用巨大引号 -->
+      <div class="ed-pull">图卡是<b>一对一私聊</b>，不是把文章切成段。</div>
+    </div>
+
+    <div class="side">
+      <div class="lab">常 用 图 标</div>
+      <div class="ic-grid">
+        <div class="ic-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="t">日期</span></div>
+        <div class="ic-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/></svg></span><span class="t">地点</span></div>
+        <div class="ic-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span><span class="t">打印</span></div>
+        <div class="ic-item hot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l2-6 3 12 3-9 2 3h3"/></svg></span><span class="t">听力</span></div>
+        <div class="ic-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 18h6"/></svg></span><span class="t">材料</span></div>
+        <div class="ic-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t">规则</span></div>
+      </div>
+      <div class="foot-note sub">图标统一 24×24 网格 / 2px 描边 / currentColor，橙色只给唯一重点。</div>
+    </div>
+  </div>
+  <div class="src">来源：编辑排版规范 06；图标规范参考 Lucide 与 Material Design 3（2026-12-06 调研）。</div>
+</div>
+
+<div class="foot"><div class="fs">12月清单</div><div class="pg">00 / 00</div></div>
+</body></html>
