@@ -1,0 +1,60 @@
+版权所有 (c) 2026 Jace-Kin
+Copyright (c) 2026 Jace-Kin
+All Rights Reserved / 保留所有权利
+
+本仓库（以下简称「本作品」）包括但不限于：规范文档（01–06 及 README）、
+设计令牌与样式（assets/base.css）、页面原型（templates/）、
+工具链（tools/）、示例成品（样张/）与插画素材（art/）。
+
+────────────────────────────────────────────
+一、允许（无需另行申请）
+────────────────────────────────────────────
+
+1. 在线阅读、浏览本仓库全部内容。
+2. 学习其中的方法、思路与公开的排版参数，并据此**独立创作**自己的作品。
+3. 在文章、教学或评论中引用本作品的**简短片段**（不超过被引文档篇幅的 10%），
+   须注明来源并附本仓库链接。
+4. Fork 本仓库，用于向本项目提交改进建议（Pull Request）。
+
+────────────────────────────────────────────
+二、禁止（须事先获得书面许可）
+────────────────────────────────────────────
+
+1. 复制、转载、镜像本仓库的全部或实质性部分。
+2. 修改、改编、翻译本作品并对外发布衍生版本。
+3. 将本作品或其衍生品用于任何商业目的，包括但不限于：
+   付费课程、付费社群、商业咨询交付物、模板或素材包售卖。
+4. 移除或篡改本仓库中的署名标识与版权声明。
+5. 将本作品整体或实质性部分用于训练机器学习模型并对外提供服务。
+
+────────────────────────────────────────────
+三、免责
+────────────────────────────────────────────
+
+本作品按「现状」提供，不附带任何明示或暗示的保证，使用者自行承担全部风险。
+
+文档中的政策、日期、分值、时间节点等信息仅代表撰写时的状态，
+**不构成学业建议**；实际以官方最新发布为准。因使用本作品产生的
+任何直接或间接损失，作者不承担责任。
+
+────────────────────────────────────────────
+四、授权咨询
+────────────────────────────────────────────
+
+如需商业授权、转载许可或其他用途，请通过本仓库 Issues 联系作者。
+
+────────────────────────────────────────────
+English Summary (reference only; the Chinese text prevails)
+────────────────────────────────────────────
+
+Copyright (c) 2026 Jace-Kin. All rights reserved.
+
+You MAY read this work, learn from its methods, and quote brief excerpts
+(up to 10% of a document) with attribution and a link back to this repository.
+
+You MAY NOT copy, redistribute, mirror, modify, translate, or create
+derivative works from this work, nor use it for any commercial purpose,
+without prior written permission.
+
+This work is provided "as is", without warranty of any kind.
+Permission requests: please open an issue in this repository.
