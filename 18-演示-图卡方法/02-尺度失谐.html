@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>P2 尺度失谐</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 主视觉：两条按真实字号等比缩放的条形，116 vs 24 = 4.8 倍 */
+.scale{margin-top:28px;flex:none}
+.scale svg{display:block;width:100%;height:auto}
+/* 说明三条：无框编辑清单 */
+.rows3{margin-top:24px}
+.rows3 .row{display:flex;align-items:baseline;gap:20px;padding:24px 0;
+  border-top:1px solid var(--rule)}
+.rows3 .row:first-child{border-top:2px solid var(--ink)}
+.rows3 .k{flex:none;width:150px;font-size:24px;font-weight:900;color:var(--ink)}
+.rows3 .v{flex:1;font-size:24px;color:var(--t2);line-height:1.55}
+.rows3 .v b{color:var(--ink)}
+.pull{margin-top:auto;position:static;left:auto;right:auto;bottom:auto}
+</style></head>
+<body class="page">
+<div class="grain"></div>
+
+<div class="top"><div class="l"><span class="d"></span>尺度失谐</div><div class="r">基线 v2.3 · 北京</div></div>
+
+<div class="head">
+  <h1 class="h1-ed flow">字号差 4.8 倍，<span class="l2">层级才立得住。</span></h1>
+  <div class="deck flow">
+    标题 116px、正文 24px。中间档（88 / 76 / 66）看着「有层次」，其实是四平八稳。
+  </div>
+</div>
+
+<!-- 等比条形：高度严格按字号比例（116 : 24） -->
+<div class="scale">
+  <svg viewBox="0 0 1074 480" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="430" x2="1074" y2="430" stroke="#1C2A38" stroke-width="1.5"/>
+    <!-- 标题条：116px 字号 → 254px 高（116*2.2 视觉放大以便阅读） -->
+    <rect x="20" y="176" width="300" height="254" fill="#1C2A38" rx="2"/>
+    <text x="170" y="160" text-anchor="middle" font-family="Georgia,serif"
+          font-size="34" font-weight="700" fill="#1C2A38">116</text>
+    <text x="170" y="470" text-anchor="middle" font-family="NotoSC,sans-serif"
+          font-size="24" font-weight="700" fill="#1C2A38">标题</text>
+    <!-- 正文条：24px → 53px 高，同一比例尺 -->
+    <rect x="360" y="377" width="300" height="53" fill="#C9C2B6" rx="2"/>
+    <text x="510" y="361" text-anchor="middle" font-family="Georgia,serif"
+          font-size="28" font-weight="700" fill="#8A94A0">24</text>
+    <text x="510" y="470" text-anchor="middle" font-family="NotoSC,sans-serif"
+          font-size="24" fill="#6B7684">正文</text>
+    <!-- 倍数标注：朱砂引线 -->
+    <line x1="700" y1="176" x2="700" y2="430" stroke="#E5673C" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="726" y="300" font-family="Georgia,serif" font-size="96" font-weight="700" fill="#E5673C">4.8</text>
+    <text x="726" y="344" font-family="NotoSC,sans-serif" font-size="24" fill="#6B7684">倍</text>
+    <text x="726" y="390" font-family="NotoSC,sans-serif" font-size="20" fill="#8A94A0">同一张画布上的</text>
+    <text x="726" y="416" font-family="NotoSC,sans-serif" font-size="20" fill="#8A94A0">字号之比</text>
+  </svg>
+</div>
+
+<div class="rows3">
+  <div class="row"><span class="k">别往中间靠</span><span class="v">88 → 76 → 66 这样「跳小级」，读者只能靠字号猜层级；<b>跳大级才有张力</b>。</span></div>
+  <div class="row"><span class="k">巨号给谁</span><span class="v">封面巨号 <b>400px</b>（约 16 倍），只用于一个数字，多一个就散。</span></div>
+  <div class="row"><span class="k">行高跟着涨</span><span class="v">116px 下 1.42 仍溢出 7px，<b>统一 1.46</b> 才稳。</span></div>
+</div>
+
+<div class="src">依据：图卡风格基线 v2.4 §7.4、03 设计进阶 §四 · 本文为方法演示，非升学建议</div>
+
+<div class="pull"><div class="q">“</div>
+  <div class="t">层级不是靠「再多加一档」，是靠<b>敢把对比拉到不像话</b>。</div></div>
+</body></html>

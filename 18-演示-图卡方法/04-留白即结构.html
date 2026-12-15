@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>P4 留白即结构</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 主视觉：一个判据决策树——这块空白是呼吸还是空洞 */
+.tree{margin-top:30px;flex:none}
+.tree svg{display:block;width:100%;height:auto}
+/* 三种空白的具体判定 */
+.kinds{margin-top:26px}
+.kinds .row{display:flex;align-items:baseline;gap:18px;padding:16px 0;
+  border-top:1px solid var(--rule)}
+.kinds .row:first-child{border-top:2px solid var(--ink)}
+.kinds .k{flex:none;width:184px;font-size:24px;font-weight:900;color:var(--ink)}
+.kinds .v{flex:1;font-size:24px;color:var(--t2);line-height:1.5}
+.kinds .v b{color:var(--ink)}
+.kinds .row.hot .k{color:var(--accent)}
+.pull{margin-top:auto;position:static;left:auto;right:auto;bottom:auto}
+</style></head>
+<body class="page">
+<div class="grain"></div>
+
+<div class="top"><div class="l"><span class="d"></span>留白即结构</div><div class="r">基线 v2.3 · 北京</div></div>
+
+<div class="head">
+  <h1 class="h1-ed flow">空白不是没填满，<span class="l2">是呼吸。</span></h1>
+  <div class="deck flow">
+    但空白有两种：读完上一块需要的呼吸，和本来该有内容却没想到。判错一次，整页就废了。
+  </div>
+</div>
+
+<div class="tree">
+  <svg viewBox="0 0 1074 520" xmlns="http://www.w3.org/2000/svg">
+    <!-- 根问题 -->
+    <rect x="337" y="8" width="400" height="72" rx="3" fill="#1C2A38"/>
+    <text x="537" y="54" text-anchor="middle" font-family="NotoSC,sans-serif"
+          font-size="26" font-weight="800" fill="#FAF8F4">这块空白，是呼吸还是空洞？</text>
+    <!-- 分支线 -->
+    <line x1="537" y1="80" x2="537" y2="112" stroke="#1C2A38" stroke-width="2"/>
+    <line x1="268" y1="112" x2="806" y2="112" stroke="#1C2A38" stroke-width="2"/>
+    <line x1="268" y1="112" x2="268" y2="144" stroke="#1C2A38" stroke-width="2"/>
+    <line x1="806" y1="112" x2="806" y2="144" stroke="#1C2A38" stroke-width="2"/>
+
+    <!-- 左：呼吸（保留） -->
+    <rect x="60" y="144" width="416" height="150" fill="none" stroke="#1C2A38" stroke-width="2"/>
+    <text x="88" y="184" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#1C2A38">读完上一块，需要停顿</text>
+    <text x="88" y="222" font-family="NotoSC,sans-serif" font-size="21" fill="#2E3742">空白前面是完整的一句结论，</text>
+    <text x="88" y="252" font-family="NotoSC,sans-serif" font-size="21" fill="#2E3742">后面起新的一段。</text>
+    <text x="88" y="284" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#1C2A38">→ 保留，写明设计意图</text>
+
+    <!-- 右：空洞（返工） -->
+    <rect x="598" y="144" width="416" height="150" fill="#FDF1EA" stroke="#E5673C" stroke-width="2"/>
+    <text x="626" y="184" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#E5673C">本来该有内容，没想到</text>
+    <text x="626" y="222" font-family="NotoSC,sans-serif" font-size="21" fill="#2E3742">画完才发现在 1656 的高度里</text>
+    <text x="626" y="252" font-family="NotoSC,sans-serif" font-size="21" fill="#2E3742">内容不够撑满。</text>
+    <text x="626" y="284" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#E5673C">→ 返工：补内容或改版式</text>
+
+    <!-- 底部判据 -->
+    <line x1="60" y1="330" x2="1014" y2="330" stroke="#E0DAD2" stroke-width="1.5"/>
+    <text x="60" y="372" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#1C2A38">机检只认数值，认不出意图</text>
+    <text x="60" y="410" font-family="NotoSC,sans-serif" font-size="21" fill="#2E3742">S15 把中部 ≥200px 的空带判为缺陷；做「留白即结构」时，</text>
+    <text x="60" y="442" font-family="NotoSC,sans-serif" font-size="21" fill="#2E3742">必须在验收记录里写明这是设计意图，否则按空洞返工。</text>
+    <text x="60" y="486" font-family="Georgia,serif" font-size="20" fill="#8A94A0">S15 · 中部 ≥200px 空带 = 缺陷，除非声明</text>
+  </svg>
+</div>
+
+<div class="kinds">
+  <div class="row"><span class="k">呼吸（保留）</span><span class="v">标题下 80–150px、块与块之间 50–100px。<b>是节奏，不是浪费。</b></span></div>
+  <div class="row hot"><span class="k">空洞（返工）</span><span class="v">中部 ≥200px。内容不够就补内容、换版式，<b>别拿空白当高级</b>。</span></div>
+  <div class="row"><span class="k">底部（看页型）</span><span class="v">内容页 ≥150px 要警惕；<b>收尾页的底部留白是收束</b>，不算缺陷。</span></div>
+</div>
+
+<div class="src">依据：图卡风格基线 v2.4 §7.4、03 设计进阶 §四 · 本文为方法演示，非升学建议</div>
+
+<div class="pull"><div class="q">“</div>
+  <div class="t">留白的价值在于<b>它前后都有东西</b>；前面空着后面也空着，那是没做完。</div></div>
+</body></html>

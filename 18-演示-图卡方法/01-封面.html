@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>P1 封面 · 一张卡为什么像设计过的</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 活版编辑设计封面：巨号叠压 + 黑体巨标题第二行缩进 + 编号索引 + pull quote */
+body.cover{padding:118px 84px 0}
+.top{left:84px;right:84px;top:62px}
+.h1-ed{left:84px;top:512px}
+.deck{left:84px;top:872px;width:760px}
+/* 编号索引：替代目录，三条对应本套的三种手法 */
+.idx{position:absolute;left:84px;top:1010px;width:620px;z-index:8}
+.idx .row{display:flex;align-items:baseline;gap:18px;padding:20px 0;
+  border-top:1px solid var(--rule)}
+.idx .row:first-child{border-top:2px solid var(--ink)}
+.idx .no{font-family:var(--num);font-size:26px;font-weight:700;
+  color:var(--t8);flex:none;width:40px}
+.idx .row:first-child .no{color:var(--accent)}
+.idx .t{font-size:26px;font-weight:800;color:var(--ink)}
+.pull{position:absolute;left:84px;right:84px;bottom:132px;margin-top:0}
+</style></head>
+<body class="page cover">
+<div class="grain"></div>
+
+<!-- 三段式页眉：左品牌 / 中署名（render.py 压印，勿放图片）/ 右届次 -->
+<div class="top"><div class="l"><span class="d"></span>图卡方法</div><div class="r">基线 v2.3 · 北京</div></div>
+
+<!-- 巨号叠压：右出血 + 压标题，必须声明 .bleed 与 .overlap -->
+<div class="big-overlap bleed overlap">4<span class="u">手法</span></div>
+<div class="biglb">尺度 · 字重 · 留白 · 层级</div>
+
+<!-- 标题：第二行缩进 118px 且朱砂 -->
+<h1 class="h1-ed">一张卡，<span class="l2">为什么像设计过的。</span></h1>
+
+<div class="deck">不是加渐变和圆角，而是<b>用尺度、位置、留白重新组织版面</b>。四条手法，都从当代杂志的实操里拆出来。</div>
+
+<div class="idx">
+  <div class="row"><span class="no">01</span><span class="t">尺度失谐：116 与 24</span></div>
+  <div class="row"><span class="no">02</span><span class="t">字重不对称：压一侧</span></div>
+  <div class="row"><span class="no">03</span><span class="t">留白当结构：呼吸还是空洞</span></div>
+  <div class="row"><span class="no">04</span><span class="t">层级坍缩：形式让位信息</span></div>
+</div>
+
+<div class="pull"><div class="q">“</div>
+  <div class="t">设计感体现在<b>读者的视线先落在哪里、停留多久</b>，不在装饰。</div></div>
+</body></html>

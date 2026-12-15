@@ -88,7 +88,7 @@ PALETTE = {
     # v2.3 活版编辑设计（第17篇 V6）新增
     '#FAF8F4', '#1C2A38', '#2E3742', '#4A5360', '#8A94A0', '#A8A2AA',
     '#B5AFA2', '#C9C2B6', '#D9D2C5', '#E0DAD2', '#EDF1F4', '#F5F1E9',
-    '#F8F4EC', '#F5B199', '#EAE4DA',
+    '#F8F4EC', '#F5B199', '#EAE4DA', '#6B7684',
 }
 
 # 名字校验交给 bconfig.safe_name：只禁路径穿越，不禁中文标点与空格
@@ -103,7 +103,7 @@ CHECK_JS = r"""
                bigBottom: 0, viz: [], vizArea: 0, bodyArea: 0, hasViz: false};
   res.isCover = document.body.classList.contains('cover');
   // 收尾页（有行动区）：职责是「把人送出门」，底部留白是收束，不按内容页判饱满度
-  res.isClosing = !!document.querySelector('.cta');
+  res.isClosing = !!document.querySelector('.cta') || document.body.classList.contains('closing');
 
   const nameOf = el => el.tagName.toLowerCase() +
     (el.className && typeof el.className === 'string'
@@ -114,12 +114,18 @@ CHECK_JS = r"""
     if (skip(el) || el.closest('svg')) continue;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-    if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1)
+    // body 自身不计宽度溢出：巨号出血会撑大 body.scrollWidth，但 overflow:hidden 已裁切，
+    // 真正的视觉越界由 S2（出画布）判定
+    // .bleed 元素同理：它被显式声明为"允许超出盒子"，字形溢出不判
+    if (el !== document.body && !el.closest('.bleed') &&
+        el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1)
       res.overflow.push(`${nameOf(el)} 宽 ${el.scrollWidth}>${el.clientWidth}`);
-    if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 1)
+    if (!el.closest('.bleed') &&
+        el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 1)
       res.overflow.push(`${nameOf(el)} 高 ${el.scrollHeight}>${el.clientHeight}`);
     const r = el.getBoundingClientRect();
     if (r.width > 0 && el !== document.body && !el.classList.contains('bleed') &&
+        !el.closest('.bleed') &&
         !el.classList.contains('tex') && !el.classList.contains('grid') &&
         (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1))
       res.outside.push(`${nameOf(el)} [${Math.round(r.left)},${Math.round(r.top)},` +
@@ -128,7 +134,7 @@ CHECK_JS = r"""
 
   // ---- 3 字号分级 + 4 底部空白 ----
   // 三档：正文 24 / 注释 20 / 角标 14
-  const NOTE = '.fine,.note,.src,.sub,.eyebrow';
+  const NOTE = '.fine,.note,.src,.sub,.eyebrow,.deck';
   const MICRO = '.tag,.sec,.lab,.foot,.ed-kicker,.top,.logo,.r,.l,.biglb';
   const foot = document.querySelector('.foot');
   const footTop = foot ? foot.getBoundingClientRect().top : H;
@@ -258,7 +264,9 @@ CHECK_JS = r"""
       const toc = document.querySelectorAll('.toc .it').length;
       const req = document.querySelectorAll('.req .rq').length;
       const cols = document.querySelectorAll('.cols > .card').length;
-      const parallel = toc >= 2 ? toc : (req >= 2 ? req : (cols >= 2 ? cols : null));
+      const idx = document.querySelectorAll('.idx .row').length;
+      const parallel = toc >= 2 ? toc
+        : (req >= 2 ? req : (cols >= 2 ? cols : (idx >= 2 ? idx : null)));
       const timeline = document.querySelectorAll('.dates div, .axis, .cd').length > 0;
       res.coverNum = {n: n, word: m[0], parallel: parallel, timeline: timeline};
     }
@@ -296,7 +304,7 @@ CHECK_JS = r"""
   // ---- S23/S24 信息型主视觉采集（v2.0 设计档）----
   // 只认"承担真实信息"的视觉：viz-* 组件 / .figure 插画位 / 含 text 的 SVG / 信息表。
   // 装饰性 SVG（纸感纹理 .tex、纯线条母题）不算——它们在 skip 里或没有 text。
-  const VIZ_SEL = '.viz-bar,.viz-axis,.viz-gauge,.viz-flow,.viz-tree,.viz-wave,.viz-table,.figure,.barwrap,.tblwrap,.flowwrap,.gauge,.axis,.tri,.mis,.gantt,.spec';
+  const VIZ_SEL = '.ratio-band,.viz-bar,.viz-axis,.viz-gauge,.viz-flow,.viz-tree,.viz-wave,.viz-table,.figure,.barwrap,.tblwrap,.flowwrap,.gauge,.axis,.tri,.mis,.gantt,.spec';
   const vizEls = [...document.querySelectorAll(VIZ_SEL)].filter(el => {
     if (skip(el) || el.closest('.foot')) return false;
     const r = el.getBoundingClientRect();
@@ -314,7 +322,7 @@ CHECK_JS = r"""
   for (const el of allViz) {
     // 分类：用于整套统计"≥3 种不同可视化类型"
     let kind = 'other';
-    if (el.matches('.viz-bar,.barwrap,.spec')) kind = 'bar';
+    if (el.matches('.ratio-band,.viz-bar,.barwrap,.spec')) kind = 'bar';
     else if (el.matches('.viz-axis,.axis,.gauge,.viz-gauge')) kind = 'axis-gauge';
     else if (el.matches('.viz-flow,.flowwrap')) kind = 'flow';
     else if (el.matches('.viz-tree,.tri,.mis')) kind = 'tree';
@@ -355,6 +363,27 @@ CHECK_JS = r"""
       if (lines > 1) res.wraps.push(`${mm[0]}（${raw.slice(0, 14)}）`);
     }
   }
+  // ---- S27 收束块间距：pull 与前一内容块的空隙 ----
+  // 实测：空隙 >120px 时，读者会把引言读成"甩在下面的一行小字"，
+  // 即使 S15（中部空洞 ≥200px）判定合格。这条守的是观感，不是数值合规。
+  res.pullGap = null;
+  {
+    const pull = document.querySelector('.pull');
+    if (pull) {
+      const pt = pull.getBoundingClientRect().top;
+      let last = 0;
+      document.querySelectorAll('body *').forEach(el => {
+        if (el === pull || el.contains(pull) || pull.contains(el)) return;
+        if (skip(el) || el.closest('.top,.foot')) return;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
+        const r = el.getBoundingClientRect();
+        if (r.height > 6 && r.bottom <= pt + 2 && r.bottom > last) last = r.bottom;
+      });
+      if (last > 0) res.pullGap = Math.round(pt - last);
+    }
+  }
+
   // ---- S21 胶囊被拉宽：.chip/.badge/.tag 应该只包住文字 ----
   res.stretched = [];
   document.querySelectorAll('.chip,.badge,.tag').forEach(el => {
@@ -381,6 +410,8 @@ CHECK_JS = r"""
       if (!p2 || skip(p2) || p2.closest('svg')) continue;
       const cs = getComputedStyle(p2);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      // inline 元素跨行时 getBoundingClientRect 返回联合矩形，会与上下行假重叠
+      if (cs.display === 'inline') continue;
       // 设计性叠压（活版编辑的巨号压标题）不判重叠——用 .overlap 显式声明；
       // 负 margin 做光学对齐的元素（巨号字的垂直对齐）同样不算重叠
       if (p2.classList.contains('overlap') || p2.closest('.overlap')) continue;
@@ -833,8 +864,9 @@ def main():
                 if r['bigBottom'] > H * 0.80:
                     errs.append('封面重心过低：最大字底边 %.0f%% > 80%%'
                                 % (r['bigBottom'] / H * 100))
-            elif r['blank'] > (0.15 if r.get('hasViz') else 0.08):
+            elif not r.get('isClosing') and r['blank'] > (0.15 if r.get('hasViz') else 0.08):
                 # S4 v2.0：含信息型主视觉的页放宽到 15%（放图不该被判不合格）
+                # v2.3：收尾页（.cta / body.closing）豁免——收尾页职责是收束，不是铺满
                 lim = 15 if r.get('hasViz') else 8
                 errs.append('底部空白 %.1f%% > %d%%' % (r['blank'] * 100, lim))
             # S24 主视觉占比（v2.0）：含主视觉的页，面积占正文区 25-55%
@@ -896,6 +928,12 @@ def main():
             if bad_cap or bad_join:
                 warns.append('图标线帽/连接非 round：%d 个（Lucide/M3 规范要求 round cap+join）'
                              % (len(bad_cap) + len(bad_join)))
+
+            # S27 收束块间距（告警）：>120px 引言会被读成"甩在下面"
+            pullgap = r.get('pullGap')
+            if pullgap is not None and pullgap > 120:
+                warns.append('收束块与上文间距 %dpx > 120px —— 引言会被读成孤立的一行，'
+                             '把空隙还给内容（加高主视觉/块间距），或给 .pull 加 .attach' % pullgap)
 
             # S21 胶囊被拉宽
             if r.get('stretched'):

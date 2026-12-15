@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>P3 字重不对称</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 主视觉：两块版面对照——对称（左）vs 不对称（右），用色块示意字重分布 */
+.cmp{margin-top:30px;flex:none}
+.cmp svg{display:block;width:100%;height:auto}
+.notes{margin-top:26px}
+.notes .row{display:flex;align-items:baseline;gap:20px;padding:17px 0;
+  border-top:1px solid var(--rule)}
+.notes .row:first-child{border-top:2px solid var(--ink)}
+.notes .no{font-family:var(--num);font-size:24px;font-weight:700;color:var(--t8);flex:none;width:36px}
+.notes .row:first-child .no{color:var(--accent)}
+.notes .v{flex:1;font-size:24px;color:var(--t2);line-height:1.55}
+.notes .v b{color:var(--ink)}
+.pull{margin-top:auto;position:static;left:auto;right:auto;bottom:auto}
+</style></head>
+<body class="page">
+<div class="grain"></div>
+
+<div class="top"><div class="l"><span class="d"></span>字重不对称</div><div class="r">基线 v2.3 · 北京</div></div>
+
+<div class="head">
+  <h1 class="h1-ed flow">字压在一边，<span class="l2">版面才有重心。</span></h1>
+  <div class="deck flow">
+    对称是安全的，也是平的。让展示字在一侧重压、另一侧留白或让正文绕行，视线才有落点。
+  </div>
+</div>
+
+<div class="cmp">
+  <svg viewBox="0 0 1074 560" xmlns="http://www.w3.org/2000/svg">
+    <!-- 左：对称版（被判为平） -->
+    <text x="0" y="26" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#8A94A0">对称 · 四平八稳</text>
+    <rect x="0" y="46" width="490" height="300" fill="none" stroke="#E0DAD2" stroke-width="2"/>
+    <rect x="145" y="86" width="200" height="46" fill="#C9C2B6"/>
+    <rect x="95" y="150" width="300" height="20" fill="#E0DAD2"/>
+    <rect x="95" y="182" width="300" height="20" fill="#E0DAD2"/>
+    <rect x="95" y="214" width="300" height="20" fill="#E0DAD2"/>
+    <rect x="145" y="262" width="200" height="20" fill="#E0DAD2"/>
+    <text x="245" y="386" text-anchor="middle" font-family="NotoSC,sans-serif" font-size="24" fill="#8A94A0">重心居中 = 没有重心</text>
+
+    <!-- 右：不对称版（左重 + 第二行缩进） -->
+    <text x="584" y="26" font-family="NotoSC,sans-serif" font-size="24" font-weight="800" fill="#1C2A38">不对称 · 左重右轻</text>
+    <rect x="584" y="46" width="490" height="300" fill="none" stroke="#1C2A38" stroke-width="2"/>
+    <rect x="608" y="80" width="300" height="46" fill="#1C2A38"/>
+    <rect x="702" y="132" width="248" height="32" fill="#E5673C"/>
+    <rect x="608" y="190" width="290" height="18" fill="#C9C2B6"/>
+    <rect x="608" y="216" width="250" height="18" fill="#C9C2B6"/>
+    <line x1="608" y1="258" x2="700" y2="258" stroke="#1C2A38" stroke-width="2"/>
+    <text x="1062" y="386" text-anchor="end" font-family="NotoSC,sans-serif" font-size="24" font-weight="700" fill="#1C2A38">第二行缩进 118px</text>
+    <!-- 缩进标注 -->
+    <line x1="608" y1="148" x2="702" y2="148" stroke="#8A94A0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text x="655" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#8A94A0">118</text>
+  </svg>
+</div>
+
+<div class="notes">
+  <div class="row"><span class="no">01</span><span class="v">标题第二行<b>缩进并换朱砂</b>，一句话被拆成两个重量级，读者会跟着重音走。</span></div>
+  <div class="row"><span class="no">02</span><span class="v">巨号从<b>右侧出血</b>（声明 <b>.bleed</b>），压在标题上（声明 <b>.overlap</b>），制造叠压关系。</span></div>
+  <div class="row"><span class="no">03</span><span class="v">正文<b>不要居中</b>：居中适合请柬，不适合信息密度高的卡。</span></div>
+</div>
+
+<div class="src">依据：图卡风格基线 v2.4 §7.4、03 设计进阶 §四 · 本文为方法演示，非升学建议</div>
+
+<div class="pull"><div class="q">“</div>
+  <div class="t">对称让人放心，不对称让人<b>记得住</b>。</div></div>
+</body></html>

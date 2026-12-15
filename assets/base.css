@@ -528,7 +528,7 @@ em.acc{font-style:normal;color:var(--accent);font-weight:800}
    否则机检会把它当成缺陷——声明机制的意义就在这里。 */
 .big-overlap{position:absolute;right:-14px;top:430px;z-index:2;
   font-family:var(--num);font-size:var(--fs-mega);font-weight:700;
-  line-height:.78;letter-spacing:-14px;
+  line-height:.96;letter-spacing:-14px;   /* 实测：.78 会让字形溢出 71px */
   color:rgba(229,103,60,.13);white-space:nowrap;
   pointer-events:none}
 .big-overlap .u{font-size:var(--fs-mega-s);letter-spacing:0}
@@ -547,7 +547,7 @@ em.acc{font-style:normal;color:var(--accent);font-weight:800}
 /* ---------- 18.5 deck / 副标题 ---------- */
 .deck{position:absolute;left:76px;top:884px;z-index:8;width:800px;
   font-size:20px;line-height:1.85;color:var(--t2)}
-.deck b{color:var(--accent);font-weight:800}
+.deck b{color:var(--ink);font-weight:800}   /* 正文/副标题不许橙加粗（零容忍） */
 
 /* ---------- 18.6 编辑式图表族（SVG 真图表，承担信息） ---------- */
 /* 曲线时间轴：满版舒展，起伏大（V6 用户认可） */
@@ -579,7 +579,40 @@ em.acc{font-style:normal;color:var(--accent);font-weight:800}
 .pull{margin-top:var(--sp-4);border-top:2px solid var(--ink);
   border-bottom:2px solid var(--ink);padding:var(--sp-2) 0;
   display:flex;gap:20px;align-items:baseline}
-.pull .q{font-family:var(--num);font-size:96px;line-height:1;
+.pull .q{font-family:var(--num);font-size:96px;line-height:1.12;
   color:rgba(229,103,60,.32);flex:none}
 .pull .t{font-size:var(--fs-body);color:var(--t2);line-height:var(--lh-body)}
 .pull .t b{color:var(--ink)}
+
+/* ---------- 18.8 横向比例带（v2.3，勿与纵向的 .viz-bar 混用） ----------
+   用途：把 100% 按真实比例切成几段（如配色 60/30/10、分值构成）。
+   .viz-bar 是"多条横条纵向排列"（每行一个指标）；
+   .ratio-band 是"一条横带横向切分"（一段一个部分）。两者形状互斥，别复用一个类名。 */
+.ratio-band{display:flex;height:200px;border-radius:2px;overflow:hidden}
+.ratio-band .seg{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;min-width:0;padding:0 8px}
+.ratio-band .seg+.seg{border-left:3px solid var(--paper)}
+.ratio-band .seg.light{background:var(--paper);border:1px solid var(--rule)}
+.ratio-band .seg.dark{background:var(--ink)}
+.ratio-band .seg.hot{background:var(--accent)}
+.ratio-band .v{font-family:var(--num);font-size:56px;font-weight:700;line-height:1.12}
+.ratio-band .seg.light .v{color:var(--ink)}
+.ratio-band .seg.dark .v,.ratio-band .seg.hot .v{color:#fff}
+.ratio-band .n{font-size:24px;font-weight:700;white-space:nowrap}
+.ratio-band .seg.light .n{color:var(--t4)}
+.ratio-band .seg.dark .n{color:rgba(255,255,255,.72)}
+.ratio-band .seg.hot .n{color:rgba(255,255,255,.92)}
+
+/* ---------- 18.9 流式还原：把绝对定位组件放回文档流 ----------
+   .h1-ed / .deck / .pull 默认是绝对定位（活版编辑的自由构图）。
+   需要按文档流排时加 .flow，不必在每张卡里写一长串 inline 覆盖。 */
+.flow{position:static;left:auto;right:auto;top:auto;bottom:auto;
+  margin-left:0;margin-right:0;width:auto;max-width:100%}
+.h1-ed.flow{margin-top:44px;white-space:normal}
+.h1-ed.flow .l2{margin-left:118px}
+.deck.flow{margin-top:20px;max-width:900px}
+.pull.flow{margin-top:auto;border-top:2px solid var(--ink)}
+
+/* 收束块吸附：内容不足一页时，pull 贴住内容而不是甩到底部。
+   空隙留在页面底部（收尾页合法），不要留在内容与引言之间。 */
+.pull.attach{margin-top:44px}

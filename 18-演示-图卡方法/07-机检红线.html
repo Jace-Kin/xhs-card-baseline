@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>P7 机检红线</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 六条红线：大编号 + 判定线，编辑式清单 */
+.redlines{margin-top:26px;
+  display:flex;flex-direction:column}
+.redlines .row{display:flex;align-items:baseline;gap:24px;padding:21px 0;
+  border-top:1px solid var(--rule)}
+.redlines .row:first-child{border-top:2px solid var(--ink)}
+.redlines .no{font-family:var(--num);font-size:34px;font-weight:700;
+  color:var(--t8);flex:none;width:56px;line-height:1.08}
+.redlines .row:first-child .no{color:var(--accent)}
+.redlines .c{flex:1}
+.redlines .t{font-size:24px;font-weight:900;color:var(--ink);line-height:1.4}
+.redlines .d{font-size:24px;color:var(--t4);line-height:1.5;margin-top:4px}
+.redlines .d b{color:var(--t2)}
+.pull{margin-top:auto;position:static;left:auto;right:auto;bottom:auto}
+</style></head>
+<body class="page">
+<div class="grain"></div>
+
+<div class="top"><div class="l"><span class="d"></span>机检红线</div><div class="r">基线 v2.3 · 北京</div></div>
+
+<div class="head">
+  <h1 class="h1-ed flow">六条最常踩的，<span class="l2">机器替你抓。</span></h1>
+  <div class="deck flow">
+    22 项机检里，这六条是反复出事的。跑一遍 <b>render.py</b>，不合格就不进人工审稿。
+  </div>
+</div>
+
+<div class="redlines">
+  <div class="row"><span class="no">01</span><div class="c">
+    <div class="t">正文掉到 24px 以下</div>
+    <div class="d"><b>S3</b> 判死。压字数只删「腔调」，不删信息；删完还超就拆页，不许缩字。</div></div></div>
+  <div class="row"><span class="no">02</span><div class="c">
+    <div class="t">116px 标题用了 1.32 行高</div>
+    <div class="d"><b>S1</b> 报字形溢出。实测 1.42 仍溢出 7px，<b>统一 1.46</b> 才稳。</div></div></div>
+  <div class="row"><span class="no">03</span><div class="c">
+    <div class="t">一页强调点超过 6 个</div>
+    <div class="d"><b>S26</b> 聚类计点：语义 ≤3、结构 ≤2。正文橙加粗、橙标签、橙删除线一律为 0。</div></div></div>
+  <div class="row"><span class="no">04</span><div class="c">
+    <div class="t">中部留下 200px 以上的空洞</div>
+    <div class="d"><b>S15</b> 判缺陷。内容不够就补内容或换版式，别拿空白当高级。</div></div></div>
+  <div class="row"><span class="no">05</span><div class="c">
+    <div class="t">跨页字号、边距、页脚悄悄漂移</div>
+    <div class="d"><b>S13</b> 系列级比对。单页都合格，摆在一起参差，这层人眼最难发现。</div></div></div>
+  <div class="row"><span class="no">06</span><div class="c">
+    <div class="t">巨号叠压、出血没声明</div>
+    <div class="d"><b>S2 / S22</b> 照判不合格。出画布加 <b>.bleed</b>，压文字加 <b>.overlap</b>，声明是意图标记。</div></div></div>
+</div>
+
+<div class="src">依据：图卡风格基线 v2.4 §7.4、03 设计进阶 §四 · 本文为方法演示，非升学建议</div>
+
+<div class="pull"><div class="q">“</div>
+  <div class="t">机检管<b>下限</b>，人眼管<b>好不好看</b>；两件事别互相代替。</div></div>
+</body></html>

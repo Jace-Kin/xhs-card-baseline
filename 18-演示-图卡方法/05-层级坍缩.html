@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>P5 层级坍缩</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 示例：形式层级被拉平（同字号），信息层级靠标签与位置保住 */
+.demo{margin-top:30px;flex:none}
+.demo .frame{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  padding:36px 0 40px}
+.demo .same{font-size:44px;font-weight:900;color:var(--ink);line-height:1.6;
+  letter-spacing:-1px}
+.demo .same .k{color:var(--accent)}
+.demo .tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:3px;
+  color:var(--t5);border:1px solid var(--rule);border-radius:3px;padding:2px 10px;
+  margin-right:14px;vertical-align:8px}
+.demo .note{font-size:20px;color:var(--t5);margin-top:16px;line-height:1.6}
+/* 对照说明 */
+.notes{margin-top:26px}
+.notes .row{display:flex;align-items:baseline;gap:20px;padding:22px 0;
+  border-top:1px solid var(--rule)}
+.notes .row:first-child{border-top:2px solid var(--ink)}
+.notes .k{flex:none;width:160px;font-size:24px;font-weight:900;color:var(--ink)}
+.notes .v{flex:1;font-size:24px;color:var(--t2);line-height:1.5}
+.notes .v b{color:var(--ink)}
+.pull{margin-top:auto;position:static;left:auto;right:auto;bottom:auto}
+</style></head>
+<body class="page">
+<div class="grain"></div>
+
+<div class="top"><div class="l"><span class="d"></span>层级坍缩</div><div class="r">基线 v2.3 · 北京</div></div>
+
+<div class="head">
+  <h1 class="h1-ed flow">把层级拉平，<span class="l2">逼人慢下来。</span></h1>
+  <div class="deck flow">
+    常规做法是标题大、正文小；坍缩是让两者同字号同字重，靠标签、位置、留白区分谁是谁。
+  </div>
+</div>
+
+<div class="demo">
+  <div class="frame">
+    <div class="same"><span class="tag">结论</span>统考合格只是一个资格，<span class="k">不等于录取</span>。</div>
+    <div class="same" style="margin-top:26px"><span class="tag">做法</span>先查成绩，再看简章，<span class="k">不用抢在出分前</span>。</div>
+    <div class="same" style="margin-top:26px"><span class="tag">风险</span>拿着合格证，仍可能一个志愿都录不上。</div>
+  </div>
+  <div class="note">三行同字号，但「结论 / 做法 / 风险」三个标签让读者知道该按什么顺序读。</div>
+</div>
+
+<div class="notes">
+  <div class="row"><span class="k">坍缩的是形式</span><span class="v">字号、字重、颜色可以拉平，<b>读者仍要能分清「这是结论」和「这是说明」</b>。</span></div>
+  <div class="row"><span class="k">别坍缩信息</span><span class="v">把结论和条件混成一句、把主次揉成一段，那不是设计，<b>是没想清楚</b>。</span></div>
+  <div class="row"><span class="k">用标签兜底</span><span class="v">形式一拉平，就必须给每行一个<b>角色标签</b>，否则读者会按错误顺序读。</span></div>
+  <div class="row"><span class="k">别整页坍缩</span><span class="v">一页最多一处。整页都拉平，读者会失去入口，<b>从「慢下来」变成「找不到」</b>。</span></div>
+</div>
+
+<div class="src">依据：图卡风格基线 v2.4 §7.4、03 设计进阶 §四 · 本文为方法演示，非升学建议</div>
+
+<div class="pull"><div class="q">“</div>
+  <div class="t">好的层级不是<b>让人一眼扫完</b>，是让人愿意多看两眼。</div></div>
+</body></html>

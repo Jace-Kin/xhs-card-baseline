@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>P6 配色 60-30-10</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* 主视觉：100% 宽的比例条，按 60/30/10 真实比例切分 */
+/* 三色说明 */
+.ratio-band{height:310px}
+.legend{margin-top:26px}
+.legend .row{display:flex;align-items:baseline;gap:18px;padding:20px 0;
+  border-top:1px solid var(--rule)}
+.legend .row:first-child{border-top:2px solid var(--ink)}
+.legend .k{flex:none;width:250px;font-size:24px;font-weight:900;color:var(--ink);
+  display:flex;align-items:center;gap:12px}
+.legend .sw{width:16px;height:16px;flex:none;border-radius:2px;border:1px solid var(--rule)}
+.legend .v{flex:1;font-size:24px;color:var(--t2);line-height:1.5}
+.legend .v b{color:var(--ink)}
+/* 朱砂纪律 */
+.rule{margin-top:26px;padding:22px 26px;
+  background:var(--tint-accent);border-left:10px solid var(--accent);
+  border-radius:var(--r-card);padding:22px 26px}
+.rule .t{font-size:26px;font-weight:900;color:var(--accent)}
+.rule .m{font-size:24px;color:var(--t2);line-height:1.6;margin-top:8px}
+.rule .m b{color:var(--ink)}
+.pull{margin-top:40px;position:static;left:auto;right:auto;bottom:auto}
+</style></head>
+<body class="page">
+<div class="grain"></div>
+
+<div class="top"><div class="l"><span class="d"></span>配色纪律</div><div class="r">基线 v2.3 · 北京</div></div>
+
+<div class="head">
+  <h1 class="h1-ed flow">六三一，<span class="l2">不是三色平均。</span></h1>
+  <div class="deck flow">
+    奶白铺底 60%、深墨蓝黑承载 30%、朱砂只做 10% 的点睛。朱砂一多，强调就失效。
+  </div>
+</div>
+
+<div class="ratio-band">
+  <div class="seg light" style="flex:60"><span class="v">60</span><span class="n">奶白纸底</span></div>
+  <div class="seg dark" style="flex:30"><span class="v">30</span><span class="n">深墨蓝黑</span></div>
+  <div class="seg hot" style="flex:10"><span class="v">10</span><span class="n">朱砂点睛</span></div>
+</div>
+
+<div class="legend">
+  <div class="row"><span class="k"><i class="sw" style="background:#FAF8F4"></i>奶白 #FAF8F4</span><span class="v">低饱和纸底，<b>连续阅读更省眼</b>；配上 31px 坐标纸肌理，像设计稿不是 PPT。</span></div>
+  <div class="row"><span class="k"><i class="sw" style="background:#1C2A38"></i>墨蓝黑 #1C2A38</span><span class="v">带蓝调、非死黑，<b>教育场景要信任感</b>，纯黑会显冷硬。</span></div>
+  <div class="row"><span class="k"><i class="sw" style="background:#E5673C"></i>朱砂 #E5673C</span><span class="v">只标<b>结论、风险、日期</b>；一页落点 ≤6 个（语义 ≤3、结构 ≤2）。</span></div>
+</div>
+
+<div class="rule">
+  <div class="t">朱砂超过 10%，等于没有强调</div>
+  <div class="m">实测反例：某页朱砂面积 <b>18.1%</b>，读者说不出哪句最重要。改回小面积点睛后，焦点立刻回到结论句上。机检 <b>S19</b> 就守这条线。</div>
+</div>
+
+<div class="src">依据：图卡风格基线 v2.4 §7.4、03 设计进阶 §四 · 本文为方法演示，非升学建议</div>
+
+<div class="pull"><div class="q">“</div>
+  <div class="t">配色不是<b>选几个好看的颜色</b>，是规定每种颜色能占多大地方。</div></div>
+</body></html>
