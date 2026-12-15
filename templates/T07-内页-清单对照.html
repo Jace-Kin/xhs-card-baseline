@@ -7,7 +7,7 @@
    纪律：每节一个橙色眉标 + 编号；节内用键值行，左键固定 150-230px；
         必须有一行 .hot 标出"例外/最容易翻车"的那一条 */
 .sect{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-.sect+.sect{border-top:2px solid var(--ink);margin-top:6px;padding-top:6px}
+.sect+.sect{border-top:2px solid var(--ink);margin-top:3px;padding-top:3px}
 .cols2{display:flex;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .cols2 .ec{flex:1;padding:14px 0 12px}
 .cols2 .ec+.ec{border-left:1px solid var(--rule);padding-left:26px}
@@ -20,6 +20,7 @@
   background:var(--accent);margin-right:10px;vertical-align:4px}
 .cols2 li .p{font-size:20px;color:var(--t6)}
 .rows .row .k{width:190px}
+.sect .row{padding:14px 0}   /* 标题升到116px后节内容多出2px，压行内留白消除溢出 */
 </style></head>
 <body class="page">
 
@@ -27,9 +28,10 @@
 <svg class="tex dust" xmlns="http://www.w3.org/2000/svg"><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fine)"/></svg>
 <div class="grid"></div>
 
+<!-- 三段式页眉 v2.3：左=品牌（朱砂圆点+系列名） 中=署名（由 render.py 压印，勿放图片） 右=届次 -->
+<div class="top"><div class="l"><span class="d"></span>类 目 · 系 列 名</div><div class="r">20XX 届 · 北京</div></div>
 <div class="head">
-  <div class="chip">眉 标</div>
-  <div class="h1">要带什么，<em>几点到</em></div>
+    <div class="h1">要带什么，<em>几点到</em></div>
   <div class="h2">注明本节所有信息摘自哪几份文件，日期写全</div>
   <div class="rule-top"></div>
 </div>

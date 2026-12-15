@@ -71,9 +71,11 @@ CHROME_CANDIDATES = list(CFG.get('浏览器') or []) + [
 ]
 
 # 署名压印规格：x 固定 566，垂直中心与眉标对齐；alpha 0.82/0.85
+# 署名压印规格：x 固定 566，垂直中心与页眉（.top）中心对齐
+# v2.3：页眉从 74/118 上移到 34/62，署名随之移动（封面 50 = V6 实测值）
 LOGO_SPEC = {
-    'cover':   {'size': (110, 43), 'pos': (566, 119), 'alpha': 0.85},
-    'default': {'size': (96, 38),  'pos': (566, 81),  'alpha': 0.82},
+    'cover':   {'size': (110, 43), 'pos': (566, 50),  'alpha': 0.85},
+    'default': {'size': (96, 38),  'pos': (566, 27),  'alpha': 0.82},
 }
 
 # 只允许这些色值（base.css 令牌全集 + 必要的中性过渡色）
@@ -83,6 +85,10 @@ PALETTE = {
     '#DED5C6', '#E8E0D2', '#E4DACA', '#F0E8DA', '#F3ECE1', '#FDF1EA',
     '#F2C2AE', '#F1C7B3', '#FFFFFF', '#FFF', '#FDF6EC', '#EDE5D8',
     '#E9E0D2', '#F4EBDF', '#C7BCA9',
+    # v2.3 活版编辑设计（第17篇 V6）新增
+    '#FAF8F4', '#1C2A38', '#2E3742', '#4A5360', '#8A94A0', '#A8A2AA',
+    '#B5AFA2', '#C9C2B6', '#D9D2C5', '#E0DAD2', '#EDF1F4', '#F5F1E9',
+    '#F8F4EC', '#F5B199', '#EAE4DA',
 }
 
 # 名字校验交给 bconfig.safe_name：只禁路径穿越，不禁中文标点与空格
@@ -123,7 +129,7 @@ CHECK_JS = r"""
   // ---- 3 字号分级 + 4 底部空白 ----
   // 三档：正文 24 / 注释 20 / 角标 14
   const NOTE = '.fine,.note,.src,.sub,.eyebrow';
-  const MICRO = '.tag,.sec,.lab,.foot,.ed-kicker';
+  const MICRO = '.tag,.sec,.lab,.foot,.ed-kicker,.top,.logo,.r,.l,.biglb';
   const foot = document.querySelector('.foot');
   const footTop = foot ? foot.getBoundingClientRect().top : H;
   let maxBottom = 0;
@@ -214,10 +220,14 @@ CHECK_JS = r"""
     });
   }
   // ---- S13 跨页一致性：把「应该全系列相同」的量带出去，交给 Python 比对 ----
-  let mainFont = null, mainBest = -1;
+  // 正文字号取 20-40px 区间里文字量最大的那个值。
+  // 注意：不能取"最大字号"——那是标题（如 116px），不是正文，会让这条检查形同虚设。
+  let mainFont = null, mainLen = -1;
   for (const k in res.sizes) {
     const v = parseFloat(k);
-    if (v >= 24 && res.sizes[k] > mainBest) { mainBest = res.sizes[k]; mainFont = v; }
+    if (v < 20 || v > 40) continue;
+    const w = res.sizes[k];
+    if (w > mainLen) { mainLen = w; mainFont = v; }
   }
   const bodyCS = getComputedStyle(document.body);
   const footEl = document.querySelector('.foot');
@@ -231,6 +241,7 @@ CHECK_JS = r"""
     footTop: res.footTop,
     footFont: footFS,
     mainFont: mainFont,
+    hasFoot: !!footEl,
     cardRadius: cardCS ? Math.round(parseFloat(cardCS.borderTopLeftRadius)) : null,
     cardBorder: cardCS ? cardCS.borderTopColor : null,
     hotBlocks: document.querySelectorAll('.card.hot, .keybox, .row.hot').length
@@ -253,10 +264,16 @@ CHECK_JS = r"""
     }
   }
   // ---- S16 结构指纹：交给 Python 统计整套用了几种页面结构 ----
+  // 兼容三套版式：基线模板类、设计档 viz 类、活版编辑设计（V6）类
   const MARKS = ['.spec','.axis','.dotted','.cols','.elist','.rows','.quote','.toc',
                  '.dates','.entry','.req','.tri','.mis','.gantt','.ttab','.hl',
                  '.keybox','.card','.sect','.tbl','.flow',
-                 '.ed-lead','.ed-pull','.ed-body','.ic-grid','.ic-item'];
+                 '.ed-lead','.ed-pull','.ed-body','.ic-grid','.ic-item',
+                 '.viz-bar','.viz-axis','.viz-gauge','.viz-flow','.viz-tree',
+                 '.viz-wave','.viz-table','.figure','.barwrap','.tblwrap','.flowwrap',
+                 '.gauge',
+                 '.top','.logo','.big','.bigq','.sub','.biglb','.scale','.chips',
+                 '.tree','.step','.vbox','.ghost','.grid2','.facts','.pull'];
   res.struct = MARKS.filter(sel => document.querySelector(sel)).map(s => s.slice(1));
 
   // ---- S25 图标规范采集（v2.1）：内联 SVG 图标必须统一 24 网格 / 2px 描边 ----
@@ -308,11 +325,15 @@ CHECK_JS = r"""
     const r = el.getBoundingClientRect();
     res.vizArea += r.width * r.height;
   }
-  // 正文区面积（用于 S24 占比）：内容宽 × 内容高
+  // 正文区面积（用于 S24 占比）
+  // 兼容两套版式：有 .body 容器的取它；绝对定位无容器的取"页脚线以上全画布宽"
+  // ——否则整页主视觉占比会算成 0%（绝对定位版式没有 .body，这是实测过的盲区）
   const bodyEl = document.querySelector('.body');
   if (bodyEl) {
     const br = bodyEl.getBoundingClientRect();
     res.bodyArea = br.width * Math.max(1, footTop - br.top);
+  } else {
+    res.bodyArea = footTop * W;
   }
   res.vizRatio = res.bodyArea > 0 ? res.vizArea / res.bodyArea : 0;
 
@@ -356,14 +377,17 @@ CHECK_JS = r"""
     while ((n3 = tw3.nextNode())) {
       const t = (n3.textContent || '').trim();
       if (!t) continue;
-      const p = n3.parentElement;
-      if (!p || skip(p) || p.closest('svg') || seen.has(p)) continue;
-      const cs = getComputedStyle(p);
+      const p2 = n3.parentElement;
+      if (!p2 || skip(p2) || p2.closest('svg')) continue;
+      const cs = getComputedStyle(p2);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-      // 故意用负 margin 做光学对齐的元素（巨号字）不算重叠
+      // 设计性叠压（活版编辑的巨号压标题）不判重叠——用 .overlap 显式声明；
+      // 负 margin 做光学对齐的元素（巨号字的垂直对齐）同样不算重叠
+      if (p2.classList.contains('overlap') || p2.closest('.overlap')) continue;
       if (parseFloat(cs.marginTop) < 0 || parseFloat(cs.marginBottom) < 0) continue;
-      seen.add(p);
-      leaves.push(p);
+      if (seen.has(p2)) continue;
+      seen.add(p2);
+      leaves.push(p2);
     }
   }
   for (let i = 0; i < leaves.length; i++) {
@@ -596,7 +620,11 @@ def series_audit(rows):
     def collect(field):
         vals = {}
         for stem, ok, r, sizes, errs, w in rows:
+            # 活版编辑设计的封面不设页脚，页脚相关字段自然为 None，不参与比对
             if field in skip_on_cover and r.get('isCover'):
+                continue
+            # 没有页脚的页（如封面无页脚的设计）不参与页脚字段比对
+            if field in ('footTop', 'footFont') and not (r.get('series') or {}).get('hasFoot'):
                 continue
             v = (r.get('series') or {}).get(field)
             if v is None:
