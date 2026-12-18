@@ -10,7 +10,8 @@
   F6 半角标点混用   CJK 之间出现 , ; ! ? 即不合格
   F7 来源标注       每张信息卡必须带 .src / .fine / .note 之一
   F8 数字空格       数字与中文单位之间空格不一致（仅提示）
-  W1 单卡字数       封面 ≤90 字；信息卡 150-450 字（仅提示）
+  F9 图面元标注     "按日期等比"等制图说明出现即不合格（v2.5）
+  W1 单卡字数       封面 ≤240 字；信息卡 150-450 字（仅提示）
 
 用法
   python -I preflight.py                      检查 CARD_DIRS 里登记的全部目录
@@ -158,12 +159,18 @@ def check_text(text, banned, is_card, name, has_viz=False):
     if with_space and no_space and min(with_space, no_space) * 3 < max(with_space, no_space):
         warns.append('F8 数字与单位空格不统一（带空格 %d / 不带 %d）' % (with_space, no_space))
 
+    # F9 图面元标注（v2.5）：制图方法不上图（"按日期等比"等）
+    meta_hit = re.findall(r'按日期等比|按真实日期比例|按实际日期比例|按比例绘制|本图为示意|此图为示意', text)
+    if meta_hit:
+        fails.append('F9 图面元标注 %d 处：%s（制图方法不上图，只留读者要的信息）'
+                     % (len(meta_hit), '、'.join(sorted(set(meta_hit))[:4])))
+
     n = len(re.sub(r'\s+', '', text))
     if is_card:
         if '封面' in name:
-            # 大字问答式封面 50-80 字；巨号数字式带目录+日期刻度，可到 180 字
-            if n > 180:
-                warns.append('W1 封面 %d 字 > 180，封面只放钩子与时间锚' % n)
+            # 大字问答式封面 50-80 字；巨号式 120-180；日历主视觉（格内备注）≤240
+            if n > 240:
+                warns.append('W1 封面 %d 字 > 240，封面只放钩子、时间锚与状态概览' % n)
         elif n < 150 or n > 450:
             # v2.0：含信息型主视觉的页下限降到 80——放图不该被字数惩罚
             if has_viz and n >= 80 and n < 150:
@@ -198,7 +205,7 @@ def check_dir(dir_path, label, banned, results):
         text = strip_html(html)
         is_cover = 'cover' in html[:3000] or f.name.startswith(('T01', 'T02', '01'))
         # v2.0：含信息型主视觉的页，W1 字数下限放宽到 80
-        has_viz = bool(re.search(r'class="[^"]*\b(viz-bar|viz-axis|viz-gauge|viz-flow|viz-tree|viz-wave|viz-table|figure|barwrap|tblwrap|flowwrap|gauge|axis|tri|mis|gantt|spec)\b', html))
+        has_viz = bool(re.search(r'class="[^"]*\b(viz-bar|viz-axis|viz-gauge|viz-flow|viz-tree|viz-wave|viz-table|figure|barwrap|tblwrap|flowwrap|gauge|axis|tri|mis|gantt|spec|blk|cal|stair|waffle|qual)\b', html))
         fails, warns, n = check_text(text, banned, True, f.name, has_viz=has_viz)
         if not is_cover and not has_source_mark(html):
             fails.append('F7 本页缺来源标注（.src/.fine/.note 至少一个）')

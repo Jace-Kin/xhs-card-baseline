@@ -100,10 +100,13 @@ CHECK_JS = r"""
   const skip = el => el.closest('.tex,.grid,style,script');
   const res = {overflow: [], outside: [], small: [], ratio: [], sizes: {}, maxFont: 0,
                chars: 0, blank: 0, footTop: 0, maxBottom: 0, isCover: false,
-               bigBottom: 0, viz: [], vizArea: 0, bodyArea: 0, hasViz: false};
+               bigBottom: 0, viz: [], vizArea: 0, bodyArea: 0, hasViz: false,
+               titleMax: 0, orphans: [], splitTerms: [], hasOverlapDecl: false};
   res.isCover = document.body.classList.contains('cover');
   // 收尾页（有行动区）：职责是「把人送出门」，底部留白是收束，不按内容页判饱满度
   res.isClosing = !!document.querySelector('.cta') || document.body.classList.contains('closing');
+  // 设计性叠压/出血声明：S29 封面标题主导检查对这类封面豁免（同 S5）
+  res.hasOverlapDecl = !!document.querySelector('.big-overlap,.overlap,.bleed');
 
   const nameOf = el => el.tagName.toLowerCase() +
     (el.className && typeof el.className === 'string'
@@ -161,6 +164,8 @@ CHECK_JS = r"""
     if (!p.closest('.foot') && !p.closest('.tex')) {
       res.sizes[fs] = (res.sizes[fs] || 0) + 1;
       if (fs > res.maxFont) res.maxFont = fs;
+      // S29：封面标题最大字号（h1 / .h1 / .h1-ed 内）
+      if (p.closest('h1,.h1,.h1-ed') && fs > res.titleMax) res.titleMax = fs;
     }
     res.chars += t.length;
 
@@ -281,7 +286,8 @@ CHECK_JS = r"""
                  '.viz-wave','.viz-table','.figure','.barwrap','.tblwrap','.flowwrap',
                  '.gauge',
                  '.top','.logo','.big','.bigq','.sub','.biglb','.scale','.chips',
-                 '.tree','.step','.vbox','.ghost','.grid2','.facts','.pull'];
+                 '.tree','.step','.vbox','.ghost','.grid2','.facts','.pull',
+                 '.blk','.cal','.infoline','.stair','.waffle','.qual'];
   res.struct = MARKS.filter(sel => document.querySelector(sel)).map(s => s.slice(1));
 
   // ---- S25 图标规范采集（v2.1）：内联 SVG 图标必须统一 24 网格 / 2px 描边 ----
@@ -304,7 +310,7 @@ CHECK_JS = r"""
   // ---- S23/S24 信息型主视觉采集（v2.0 设计档）----
   // 只认"承担真实信息"的视觉：viz-* 组件 / .figure 插画位 / 含 text 的 SVG / 信息表。
   // 装饰性 SVG（纸感纹理 .tex、纯线条母题）不算——它们在 skip 里或没有 text。
-  const VIZ_SEL = '.ratio-band,.viz-bar,.viz-axis,.viz-gauge,.viz-flow,.viz-tree,.viz-wave,.viz-table,.figure,.barwrap,.tblwrap,.flowwrap,.gauge,.axis,.tri,.mis,.gantt,.spec';
+  const VIZ_SEL = '.ratio-band,.viz-bar,.viz-axis,.viz-gauge,.viz-flow,.viz-tree,.viz-wave,.viz-table,.figure,.barwrap,.tblwrap,.flowwrap,.gauge,.axis,.tri,.mis,.gantt,.spec,.blk,.cal,.stair,.waffle,.qual';
   const vizEls = [...document.querySelectorAll(VIZ_SEL)].filter(el => {
     if (skip(el) || el.closest('.foot')) return false;
     const r = el.getBoundingClientRect();
@@ -317,12 +323,20 @@ CHECK_JS = r"""
     const r = el.getBoundingClientRect();
     return hasText && r.width > 200 && r.height > 80;
   });
-  const allViz = [...vizEls, ...infoSvgs];
+  const rawViz = [...vizEls, ...infoSvgs];
+  // 去重两步：① 同一元素可能同时被 VIZ_SEL 和 infoSvgs 命中，先按元素去重；
+  // ② 容器与其内部 SVG 同时命中时只算内层（否则 .waffle > svg 会被计两次，S24 虚高）
+  const uniqViz = rawViz.filter((el, i) => rawViz.indexOf(el) === i);
+  const allViz = uniqViz.filter(el =>
+    !uniqViz.some(o => o !== el && el.contains(o)));
   res.hasViz = allViz.length > 0;
   for (const el of allViz) {
     // 分类：用于整套统计"≥3 种不同可视化类型"
     let kind = 'other';
     if (el.matches('.ratio-band,.viz-bar,.barwrap,.spec')) kind = 'bar';
+    else if (el.matches('.blk,.qual,.stair')) kind = 'blocks';
+    else if (el.matches('.cal')) kind = 'calendar';
+    else if (el.matches('.waffle')) kind = 'unit';
     else if (el.matches('.viz-axis,.axis,.gauge,.viz-gauge')) kind = 'axis-gauge';
     else if (el.matches('.viz-flow,.flowwrap')) kind = 'flow';
     else if (el.matches('.viz-tree,.tri,.mis')) kind = 'tree';
@@ -361,6 +375,64 @@ CHECK_JS = r"""
       const rg2 = document.createRange(); rg2.selectNodeContents(m2);
       const lines = [...rg2.getClientRects()].filter(r => r.width > 0 && r.height > 0).length;
       if (lines > 1) res.wraps.push(`${mm[0]}（${raw.slice(0, 14)}）`);
+    }
+  }
+  // ---- S28 孤字成行 / 固定词组拆行（v2.5 告警） ----
+  // 第18篇实测：05「申请方式」末行只剩「请。」；06 校名末字掉行；04 标题「名次」被拆两行。
+  // S18 只管日期/数值/网址，管不到中文词组与孤字，这里补上。
+  res.orphans = [];
+  res.splitTerms = [];
+  {
+    const PROTECT = ['招生简章','高水平运动队','综合评价','外国语中学','国家集训队',
+      '多元卓越','强基计划','自主招生','高考成绩','本科批次线','港澳高校','保送生',
+      '报名截止','视频面试'];
+    const tw4 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n4;
+    while ((n4 = tw4.nextNode())) {
+      const raw = n4.textContent || '';
+      const txt = raw.trim();
+      if (txt.length < 2 || txt.length > 200) continue;
+      const p4 = n4.parentElement;
+      if (!p4 || skip(p4)) continue;
+      if (p4.closest('svg,.foot,.src,.note,.fine')) continue;
+      const cs4 = getComputedStyle(p4);
+      if (cs4.display === 'none' || cs4.visibility === 'hidden') continue;
+      if (parseFloat(cs4.fontSize) < 20) continue;
+      // 逐字取行 top，按行分组
+      const lines = [];
+      let cur = '', lineTop = null;
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw[i];
+        if (/\s/.test(ch)) { if (cur) cur += ch; continue; }
+        const rg4 = document.createRange();
+        rg4.setStart(n4, i); rg4.setEnd(n4, i + 1);
+        const rr = rg4.getClientRects();
+        if (!rr.length) continue;
+        const top = Math.round(rr[0].top);
+        if (lineTop === null) lineTop = top;
+        else if (Math.abs(top - lineTop) > 4) {
+          lines.push({text: cur, top: lineTop});
+          cur = ''; lineTop = top;
+        }
+        cur += ch;
+      }
+      if (cur) lines.push({text: cur, top: lineTop});
+      if (lines.length < 2) continue;
+      const last = lines[lines.length - 1].text.replace(/\s+/g, '');
+      if (last.length <= 1)
+        res.orphans.push(`「${txt.slice(0, 18)}」末行只剩「${last}」`);
+      for (const term of PROTECT) {
+        let idx = raw.indexOf(term);
+        while (idx >= 0) {
+          const rgT = document.createRange();
+          rgT.setStart(n4, idx); rgT.setEnd(n4, idx + term.length);
+          const rects = [...rgT.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+          const tops = new Set(rects.map(r => Math.round(r.top / 8)));
+          if (tops.size > 1)
+            res.splitTerms.push(`「${term}」被拆成 ${tops.size} 行`);
+          idx = raw.indexOf(term, idx + term.length);
+        }
+      }
     }
   }
   // ---- S27 收束块间距：pull 与前一内容块的空隙 ----
@@ -913,6 +985,24 @@ def main():
             if r.get('wraps'):
                 warns.append('整体被折行：' + '、'.join(r['wraps'][:3])
                              + '（日期/数值/网址不该断成两行，加 .nowrap）')
+
+            # S28 孤字成行 / 固定词组拆行（v2.5 告警）
+            if r.get('orphans'):
+                warns.append('孤字成行：' + '、'.join(list(dict.fromkeys(r['orphans']))[:3])
+                             + '（末行只剩 1 字——加宽标签列 / 调 gap / 改断行）')
+            if r.get('splitTerms'):
+                warns.append('固定词组被拆行：' + '、'.join(list(dict.fromkeys(r['splitTerms']))[:4])
+                             + '（固定词组不可断开——加 .nowrap 或改断行/缩短标题）')
+
+            # S29 封面标题主导（v2.5 告警）：标题必须是封面最大字，非叠压封面 ≥128px
+            if r['isCover'] and not r.get('hasOverlapDecl') and r.get('titleMax', 0) > 0:
+                tm = r['titleMax']
+                if tm < r['maxFont'] - 1:
+                    warns.append('封面最大字不是标题：标题 %.0fpx / 最大 %.0fpx —— '
+                                 '封面空间优先给标题' % (tm, r['maxFont']))
+                if tm < 128:
+                    warns.append('封面标题 %.0fpx < 128px —— 压缩主视觉（日历/卡片）把空间还给标题'
+                                 % tm)
 
             # S25 图标规范（v2.1）：统一 24 网格 / 2px 描边 / round cap+join
             icons = r.get('icons') or []

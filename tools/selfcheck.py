@@ -27,7 +27,8 @@ sys.path.insert(0, HERE)
 import bconfig  # noqa: E402
 
 DOCS = ['01-图卡风格基线-v1.0.md', '02-验收标准-v1.0.md',
-        '03-设计文案进阶-v1.0.md', '04-外部Skill吸收清单-v1.0.md', 'README.md']
+        '03-设计文案进阶-v1.0.md', '08-平面设计与文案红线-v2.5.md',
+        '04-外部Skill吸收清单-v1.0.md', 'README.md']
 DOC_FOR_VERSION = ['01-图卡风格基线-v1.0.md', '02-验收标准-v1.0.md']
 CFG_KEYS = ['发布目录', 'html子目录', '原图子目录', '成品子目录', '浏览器', '字体']
 

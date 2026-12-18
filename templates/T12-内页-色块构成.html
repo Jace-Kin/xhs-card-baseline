@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T12 内页·色块构成</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* T12 内页·色块构成（v2.5，来源：第18篇 02 三类总览）
+   适用：三类并列对照（资格/门槛/状态各不同），且要一眼分出主次
+   关键：三个纯色块（墨蓝 .ink / 白底描边 .paper / 暖底描边 .warm）直接构成版面；
+        块内层级固定 大编号 .no → 类别名 .nm → 状态胶囊 .st → 小注 .det；
+        上方保留真实日期时间轴（位置=真实日期）；底部只放一条墨蓝信息行 .infoline。
+   反例：三栏等宽卡片、对照表、泳道——那是排版，不是平面设计。 */
+body.page{padding:74px 84px 140px}
+.h1-ed.flow{margin-top:44px}
+.deck.flow{max-width:1074px;font-size:24px;line-height:1.6}
+.timeline{margin-top:12px;flex:none}
+.timeline svg{display:block;width:100%;height:auto}
+/* 平面设计：三个色块，大字 + 小注（通用组件 .blk 见 base.css §18.10） */
+.blocks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:18px}
+.blk .nm{font-size:40px}
+.blk .det{margin-top:14px;border-top:1px solid var(--rule);padding-top:14px;
+  display:flex;flex-direction:column;gap:10px}
+.blk.ink .det{border-top-color:rgba(250,248,244,.2)}
+.blk .d{display:flex;flex-direction:column;gap:3px}
+.blk .d .k{font-size:20px;font-weight:800;letter-spacing:1px;color:var(--t5)}
+.blk.ink .d .k{color:rgba(250,248,244,.8)}
+.blk .d .v{font-size:24px;line-height:1.4;color:var(--t2)}
+.blk.ink .d .v{color:rgba(250,248,244,.86)}
+.blk .d .v b{font-weight:800;color:var(--ink)}
+.blk.ink .d .v b{color:var(--paper)}
+.blk .d .v .dt{font-family:var(--num);font-weight:700}
+.hl{margin-top:auto;border-left:6px solid var(--accent);padding:4px 0 4px 20px}
+.hl .k{font-size:28px;font-weight:900;color:var(--accent);white-space:nowrap}
+.hl .m{font-size:24px;color:var(--t2);line-height:1.5}
+</style></head>
+<body class="page">
+<div class="grain"></div>
+<div class="top"><div class="l"><span class="d"></span>全国高考 · 招生简章</div><div class="r">2027 届 · 全国</div></div>
+<div class="head">
+  <h1 class="h1-ed flow">三类招生，<span class="l2">12 月都在发简章</span></h1>
+  <div class="deck flow">保送生看资格，高水平运动队看成绩，港澳高校单独申请。</div>
+</div>
+
+<div class="body">
+  <div class="timeline">
+    <svg viewBox="0 0 1074 250" xmlns="http://www.w3.org/2000/svg">
+      <!-- 12 月：真实日期比例 12/16—12/31 -->
+      <text x="0" y="28" font-family="NotoSC, sans-serif" font-size="22" font-weight="800" fill="#1C2A38">12 月 · 截止密集</text>
+      <line x1="14" y1="170" x2="1060" y2="170" stroke="#1C2A38" stroke-width="2"/>
+      <line x1="14" y1="162" x2="14" y2="178" stroke="#1C2A38" stroke-width="2"/>
+      <line x1="1060" y1="162" x2="1060" y2="178" stroke="#1C2A38" stroke-width="2"/>
+      <text x="0" y="204" font-family="NotoSC, sans-serif" font-size="18" fill="#8A94A0">12.16 检索日</text>
+
+      <!-- 12.18 北大（上） -->
+      <circle cx="154" cy="170" r="9" fill="#E5673C"/>
+      <line x1="154" y1="161" x2="154" y2="132" stroke="#E5673C" stroke-width="1.5"/>
+      <text x="154" y="96" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#E5673C" text-anchor="middle">12.18</text>
+      <text x="154" y="126" font-family="NotoSC, sans-serif" font-size="24" font-weight="800" fill="#1C2A38" text-anchor="middle">北大</text>
+
+      <!-- 12.20 北外 / 清华（下） -->
+      <circle cx="293" cy="170" r="9" fill="#E5673C"/>
+      <line x1="293" y1="179" x2="293" y2="204" stroke="#E5673C" stroke-width="1.5"/>
+      <text x="293" y="232" font-family="NotoSC, sans-serif" font-size="24" font-weight="800" fill="#1C2A38" text-anchor="middle">北外 / 清华</text>
+      <text x="293" y="266" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#E5673C" text-anchor="middle">12.20</text>
+
+      <!-- 12.22 人大 / 上交（上） -->
+      <circle cx="432" cy="170" r="9" fill="#E5673C"/>
+      <line x1="432" y1="161" x2="432" y2="132" stroke="#E5673C" stroke-width="1.5"/>
+      <text x="432" y="96" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#E5673C" text-anchor="middle">12.22</text>
+      <text x="432" y="126" font-family="NotoSC, sans-serif" font-size="24" font-weight="800" fill="#1C2A38" text-anchor="middle">人大 / 上交</text>
+
+      <!-- 12.31 港大（下） -->
+      <circle cx="1060" cy="170" r="9" fill="#E5673C"/>
+      <line x1="1060" y1="179" x2="1060" y2="204" stroke="#E5673C" stroke-width="1.5"/>
+      <text x="1074" y="232" font-family="NotoSC, sans-serif" font-size="24" font-weight="800" fill="#1C2A38" text-anchor="end">港大 多元卓越</text>
+      <text x="1074" y="266" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#E5673C" text-anchor="end">12.31</text>
+    </svg>
+  </div>
+
+  <div class="blocks">
+    <div class="blk ink">
+      <div><span class="no">01</span><div class="nm">保送生</div><span class="st fine">简章已发</span></div>
+      <div class="det">
+        <div class="d"><span class="k fine">资格</span><span class="v">16 所外国语中学／学科奥赛国家集训队</span></div>
+        <div class="d"><span class="k fine">12 月</span><span class="v">5 校简章已发，报名 <b><span class="dt">12/18 至 12/22</span></b> 截止</span></div>
+        <div class="d"><span class="k fine">限制</span><span class="v">不得转入小语种以外的专业；除北外、上外、外交学院外只能录小语种。</span></div>
+      </div>
+    </div>
+    <div class="blk paper">
+      <div><span class="no">02</span><div class="nm">高水平运动队</div><span class="st fine hot">门槛提高</span></div>
+      <div class="det">
+        <div class="d"><span class="k fine">资格</span><span class="v">一级运动员以上，近三年全国比赛前八名</span></div>
+        <div class="d"><span class="k fine">12 月</span><span class="v">河南省考试院 11/12 已发 2027 报考提醒</span></div>
+        <div class="d"><span class="k fine">文化课</span><span class="v">高考成绩；部分“双一流”须达本科线，其他高校 80%。</span></div>
+      </div>
+    </div>
+    <div class="blk warm">
+      <div><span class="no">03</span><div class="nm">港澳高校</div><span class="st fine">已启动</span></div>
+      <div class="det">
+        <div class="d"><span class="k fine">资格</span><span class="v">参加 2027 年高考的考生</span></div>
+        <div class="d"><span class="k fine">12 月</span><span class="v">港大多元卓越 <b><span class="dt">12/31</span></b> 首轮；21 所（港 15、澳 6）</span></div>
+        <div class="d"><span class="k fine">录取</span><span class="v">港中大统招提前批，其余 20 所独立招生；确认就读后不再参加内地录取。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hl"><div class="k fine">简章查询</div><div class="m">阳光高考平台 · 各校本科招生网</div></div>
+</div>
+
+<div class="foot"><div class="fs">依据：各校 2027 年招生简章 · 检索 2026-12-16</div><div class="pg">02 / 06</div></div>
+</body></html>

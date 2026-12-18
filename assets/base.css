@@ -616,3 +616,66 @@ em.acc{font-style:normal;color:var(--accent);font-weight:800}
 /* 收束块吸附：内容不足一页时，pull 贴住内容而不是甩到底部。
    空隙留在页面底部（收尾页合法），不要留在内容与引言之间。 */
 .pull.attach{margin-top:44px}
+
+/* ---------- 18.10 色块构成（v2.5，平面设计：色块即层级） ----------
+   第18篇 02 三类总览定稿：三个纯色块直接构成版面，不靠边框卡片。
+   块内层级固定：.no 大编号 → .nm 类别名 → .st 状态胶囊 → .det 小注。
+   色块承担分类/门槛/主次，不是"给文字套卡片"。
+   深色块（.ink）上的小注用浅色；橙色只用于编号/胶囊（正文不许橙加粗）。 */
+.blk{display:flex;flex-direction:column;justify-content:space-between;
+  min-height:300px;padding:20px 22px}
+.blk.ink{background:var(--ink);color:var(--paper)}
+.blk.paper{background:var(--write);color:var(--ink);border:2px solid var(--ink)}
+.blk.warm{background:var(--tint-warm);color:var(--ink);border:2px solid var(--ink)}
+.blk .no{font-family:var(--num);font-size:40px;font-weight:700;line-height:1.12;opacity:.5}
+.blk.ink .no{color:var(--accent);opacity:1}
+.blk .nm{font-size:40px;font-weight:900;line-height:1.42;margin-top:10px}
+.blk .st{display:inline-block;margin-top:14px;font-size:20px;font-weight:800;
+  padding:3px 12px;border-radius:var(--r-pill);border:1px solid var(--rule);
+  color:var(--ink);letter-spacing:1px;align-self:flex-start}
+.blk.ink .st{border-color:rgba(250,248,244,.4);color:var(--paper)}
+.blk.ink .st.hot{border-color:var(--accent);color:var(--accent)}
+.blk.paper .st.hot,.blk.warm .st.hot{border-color:var(--accent);color:var(--accent);background:var(--tint-accent)}
+.blk .det{margin-top:14px;border-top:1px solid var(--rule);padding-top:14px;
+  display:flex;flex-direction:column;gap:10px}
+.blk.ink .det{border-top-color:rgba(250,248,244,.2)}
+.blk .d{display:flex;flex-direction:column;gap:3px}
+.blk .d .k{font-size:20px;font-weight:800;letter-spacing:1px;color:var(--t5)}
+.blk.ink .d .k{color:rgba(250,248,244,.8)}
+.blk .d .v{font-size:24px;line-height:1.4;color:var(--t2)}
+.blk.ink .d .v{color:rgba(250,248,244,.86)}
+.blk .d .v b{font-weight:800;color:var(--ink)}
+.blk.ink .d .v b{color:var(--paper)}
+.blk .d .v .dt{font-family:var(--num);font-weight:700}
+
+/* ---------- 18.11 日历主视觉（v2.5，真实月份网格） ----------
+   截止/节点日直接标在真实日期格上：.d.dh 高亮 + .lab 日期下方备注。
+   结构：.cal > .cal-title(月+图例) + .cal-hd(周表头) + .cal-grid(5行×60px)。
+   日历高度固定 5×60px；封面空间以标题为第一优先，日历不得挤占标题。 */
+.cal{border:2px solid var(--ink);border-radius:var(--r-card);background:var(--write);overflow:hidden}
+.cal-title{display:flex;justify-content:space-between;align-items:baseline;padding:8px 18px 6px}
+.cal-title .m{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:2px}
+.cal-title .h{font-size:20px;color:var(--t5);letter-spacing:1px}
+.cal-hd{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--rule);border-bottom:2px solid var(--ink)}
+.cal-hd span{font-size:20px;font-weight:800;color:var(--t5);text-align:center;padding:2px 0;letter-spacing:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,60px)}
+.cal-grid .d{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.cal-grid .d:nth-child(7n){border-right:none}
+.cal-grid .d:nth-last-child(-n+4){border-bottom:none}
+.cal-grid .d:nth-child(7n-1),.cal-grid .d:nth-child(7n){background:var(--tint-warm2)}
+.cal-grid .d .n{font-family:var(--num);font-size:24px;font-weight:700;color:var(--t6);line-height:1.12}
+.cal-grid .d.empty{background:var(--tint-warm2)}
+.cal-grid .d.dh{background:var(--tint-accent);border-bottom-color:var(--accent);border-right-color:var(--accent)}
+.cal-grid .d.dh:nth-child(7n){border-right-color:var(--accent)}
+.cal-grid .d.dh .n{font-size:26px;color:var(--accent)}
+.cal-grid .d.dh .lab{font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;text-align:center;line-height:1.25}
+
+/* ---------- 18.12 墨蓝信息行（v2.5，页底统一的收束/入口行） ----------
+   03–06 页底（报名入口/简章查询/官方入口）统一这一种形态：
+   6px 墨蓝竖线 + 900 字重标签 + 24px 内容（02 只保留单点橙色 .hl 查询入口）。
+   不再用橙色 .entry/.keybox 收尾，避免同一套图里底部块样式不一致（第18篇实测）。 */
+.infoline{border-left:6px solid var(--ink);padding:8px 0 8px 20px;
+  display:flex;align-items:baseline;gap:20px}
+.infoline .k{font-size:24px;font-weight:900;color:var(--ink);white-space:nowrap}
+.infoline .m{font-size:24px;color:var(--t2);line-height:1.5}

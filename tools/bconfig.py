@@ -19,7 +19,7 @@ CFG_FILE = os.path.join(BASE, 'assets', '配置.json')
 # 基线版本：唯一来源。
 # 改阈值、改组件、加原型都必须动这里，并同步 01/02 文档头部的「基线版本」行。
 # snapshot.py --check 会核对代码与文档是否一致，防止改了代码忘了改文档。
-VERSION = '2.4.0'
+VERSION = '2.5.0'
 
 
 def version():

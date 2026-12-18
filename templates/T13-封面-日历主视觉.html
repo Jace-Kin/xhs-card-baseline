@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>T13 封面·日历主视觉</title>
+<link rel="stylesheet" href="__BASE_CSS__">
+<style>
+/* T13 封面·日历主视觉（v2.5，来源：第18篇 01 封面）
+   适用：时间锚是"某月若干截止/节点"的封面（12 月截止密集 → 真实 12 月日历）
+   关键：封面只有三件事——钩子标题 / 时间锚（日历高亮）/ 状态概览；
+        标题优先：三行 152/80/128；日历固定 5 行 × 60px；日期含义写在日期下方 .lab；
+        封面不放细则、总结句；不用副标题解释图面。 */
+body.page.cover{padding:118px 84px 96px}
+.top{left:84px;right:84px;top:62px}
+.cover-grid{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:5}
+.cover-grid>section,.cover-grid>.zong,.cover-grid>.cats{flex:none}
+
+/* 主标题：尺度失谐 + 错位断行 */
+.hero{margin-bottom:24px}
+.hero-kick{font-size:20px;font-weight:800;letter-spacing:3px;color:var(--t4)}
+.hero-h1{margin-top:14px;line-height:1.46;letter-spacing:-3px}
+.hero-h1 .h1-prefix{font-size:152px;font-weight:900;color:var(--ink);letter-spacing:-9px}
+.hero-h1 .h1-main{font-size:80px;font-weight:900;color:var(--ink);margin-left:10px}
+.hero-h1 .l2{display:block;margin-top:4px;margin-left:72px;font-size:128px;line-height:1.46;
+  font-weight:900;color:var(--accent);letter-spacing:-2px}
+
+/* 12 月日历：主视觉（通用组件 .cal 见 base.css §18.11） */
+.cal{margin-bottom:14px;flex:none}
+/* 底部信息组：紧凑成组 */
+.cats{display:flex;gap:12px;margin-bottom:10px}
+.cat{flex:1;border:2px solid var(--ink);border-radius:var(--r-card);background:var(--write);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:76px}
+.cat .nm{font-size:24px;font-weight:900;color:var(--ink);letter-spacing:1px}
+.cat .st{font-size:20px;color:var(--t4);letter-spacing:1px}
+.zong{height:62px;border:2px solid var(--ink);border-radius:var(--r-card);background:var(--write);
+  display:flex;align-items:center;gap:16px}
+.zong .lb{flex:none;width:110px;background:var(--ink);color:var(--paper);font-size:24px;font-weight:900;
+  letter-spacing:3px;text-align:center;height:100%;display:flex;align-items:center;justify-content:center}
+.zong .tx{font-size:24px;color:var(--t2);line-height:1.4}
+.zong .tx b{font-weight:900;color:var(--ink)}
+.cover-src{position:absolute;left:84px;bottom:34px;font-size:20px;color:var(--t6)}
+</style></head>
+<body class="page cover">
+<div class="grain"></div>
+<div class="top"><div class="l"><span class="d"></span>全国高考 · 招生简章</div><div class="r">2027 届 · 全国</div></div>
+
+<div class="cover-grid">
+  <section class="hero">
+    <div class="hero-kick fine">2027 届 · 全国高考</div>
+    <h1 class="hero-h1"><span class="h1-prefix">12月</span><span class="h1-main">这波招生简章，</span><span class="l2">别错过</span></h1>
+  </section>
+
+  <section class="cal">
+    <div class="cal-title"><span class="m fine">2026 · 12 月</span><span class="h fine">高亮＝截止日</span></div>
+    <div class="cal-hd"><span class="fine">一</span><span class="fine">二</span><span class="fine">三</span><span class="fine">四</span><span class="fine">五</span><span class="fine">六</span><span class="fine">日</span></div>
+    <div class="cal-grid">
+      <div class="d empty"></div><div class="d"><span class="n">1</span></div><div class="d"><span class="n">2</span></div><div class="d"><span class="n">3</span></div><div class="d"><span class="n">4</span></div><div class="d"><span class="n">5</span></div><div class="d"><span class="n">6</span></div>
+      <div class="d"><span class="n">7</span></div><div class="d"><span class="n">8</span></div><div class="d"><span class="n">9</span></div><div class="d"><span class="n">10</span></div><div class="d"><span class="n">11</span></div><div class="d"><span class="n">12</span></div><div class="d"><span class="n">13</span></div>
+      <div class="d"><span class="n">14</span></div><div class="d"><span class="n">15</span></div><div class="d"><span class="n">16</span></div><div class="d"><span class="n">17</span></div><div class="d dh"><span class="n">18</span><span class="lab">北大</span></div><div class="d"><span class="n">19</span></div><div class="d dh"><span class="n">20</span><span class="lab">北外 / 清华</span></div>
+      <div class="d"><span class="n">21</span></div><div class="d dh"><span class="n">22</span><span class="lab">人大 / 上交</span></div><div class="d"><span class="n">23</span></div><div class="d"><span class="n">24</span></div><div class="d"><span class="n">25</span></div><div class="d"><span class="n">26</span></div><div class="d"><span class="n">27</span></div>
+      <div class="d"><span class="n">28</span></div><div class="d"><span class="n">29</span></div><div class="d"><span class="n">30</span></div><div class="d dh"><span class="n">31</span><span class="lab">港大</span></div><div class="d empty"></div><div class="d empty"></div><div class="d empty"></div>
+    </div>
+  </section>
+
+  <section class="cats">
+    <div class="cat"><span class="nm">保送生</span><span class="st fine">简章已发</span></div>
+    <div class="cat"><span class="nm">高水平运动队</span><span class="st fine">门槛提高</span></div>
+    <div class="cat"><span class="nm">港澳高校</span><span class="st fine">已启动</span></div>
+  </section>
+
+  <div class="zong">
+    <div class="lb">综评</div>
+    <div class="tx">上纽 <b>1/1</b>、昆杜 <b>1/3</b> 截止；综评院校各省不同，以北京为例往年 <b>7 所</b></div>
+  </div>
+</div>
+
+<div class="cover-src fine">检索 2026-12-16 · 以各校当年简章为准</div>
+</body></html>
